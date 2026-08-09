@@ -9,33 +9,33 @@ const AVAILABLE_SERVICES = [
   {
     id: 'shopify',
     name: 'Shopify Website Design',
-    price: 'From $1,800',
+    price: 'From $1,000',
     turnaround: '14 Days',
     tag: 'MOST POPULAR',
   },
   {
     id: 'ecommerce',
     name: 'Ecommerce Web App',
-    price: 'From $2,200',
+    price: 'From $1,000',
     turnaround: '18 Days',
   },
   {
     id: 'redesign',
     name: 'Website Redesign & CRO',
-    price: 'From $1,200',
+    price: 'From $250',
     turnaround: '10 Days',
   },
   {
     id: 'whatsapp-bot',
     name: 'WhatsApp AI Chatbot Integration',
-    price: 'From $950',
+    price: 'From $2,500',
     turnaround: '5 Days',
     tag: 'NEW & HIGH CONVERSION',
   },
   {
     id: 'retainer',
     name: 'Monthly Maintenance & Support',
-    price: 'From $450/mo',
+    price: 'From $280/mo',
     turnaround: 'Ongoing',
   },
 ];

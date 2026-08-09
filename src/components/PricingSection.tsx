@@ -17,8 +17,8 @@ const PLANS: PricingPlan[] = [
   {
     id: 'starter',
     name: 'STARTER / LANDING',
-    priceOneTime: '$750',
-    priceMonthly: '$190/mo',
+    priceOneTime: '$250',
+    priceMonthly: '$70/mo',
     tagline: 'Ideal for single-product Shopify launches, brand landing pages, and small businesses.',
     features: [
       'Custom Shopify or WordPress 1-Page Layout',
@@ -36,8 +36,8 @@ const PLANS: PricingPlan[] = [
     name: 'SHOPIFY ECOMMERCE GROWTH',
     badge: 'MOST POPULAR',
     popular: true,
-    priceOneTime: '$1,800',
-    priceMonthly: '$450/mo',
+    priceOneTime: '$1,000',
+    priceMonthly: '$280/mo',
     tagline: 'Complete high-converting Shopify store customized to turn visitors into repeat buyers.',
     features: [
       'Bespoke Shopify / Ecommerce Design Architecture',
@@ -54,8 +54,8 @@ const PLANS: PricingPlan[] = [
     id: 'enterprise',
     name: 'ENTERPRISE & AI ECOSYSTEM',
     badge: 'FULL AI AUTOMATION',
-    priceOneTime: '$3,500',
-    priceMonthly: '$850/mo',
+    priceOneTime: '$2,500',
+    priceMonthly: '$650/mo',
     tagline: 'Full-stack custom web platform integrated with custom WhatsApp AI Chatbot assistant.',
     features: [
       'Advanced Custom Web App or Large Store Infrastructure',

@@ -20,7 +20,6 @@ import {
   Briefcase,
   Globe,
   ArrowUpRight,
-  Linkedin,
   FileCode2
 } from 'lucide-react';
 
@@ -66,7 +65,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-2',
     category: 'Pricing',
     question: 'What are your payment terms and pricing tiers?',
-    answer: 'We operate on a 50% upfront deposit and 50% upon final launch approval. Starter packages begin at $750, Shopify Pro at $1,800, and Enterprise AI at $3,500.',
+    answer: 'We operate on a 50% upfront deposit and 50% upon final launch approval. Starter packages begin at $250, Shopify Pro at $1,000, and Enterprise AI at $2,500.',
     icon: <DollarSign className="w-4 h-4 text-emerald-400" />,
   },
   {
@@ -109,7 +108,7 @@ const WORKING_PLATFORMS: WorkingPlatform[] = [
     iconBg: 'bg-[#14a800]/20',
     textColor: 'text-[#14a800]',
     borderColor: 'border-[#14a800]/50',
-    url: 'https://www.upwork.com/freelancers/~0158a74e50e938fcf5',
+    url: 'https://www.upwork.com/freelancers/~014303d553abe99f4d',
     icon: (
       <svg className="w-5 h-5 fill-current text-[#14a800]" viewBox="0 0 24 24">
         <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-10.54c-4.258 0-7.733 3.475-7.733 7.733 0 .918.164 1.802.46 2.624L9.12 6.577H6.071v5.719c0 1.942-1.58 3.522-3.522 3.522-1.942 0-3.522-1.58-3.522-3.522V6.577H0v5.719c0 3.597 2.926 6.523 6.523 6.523 2.378 0 4.463-1.282 5.589-3.197l.808 3.731h3.048l-.517-2.391c1.026.541 2.167.838 3.385.838 4.258 0 7.733-3.475 7.733-7.733s-3.475-7.733-7.733-7.733z" />
@@ -126,26 +125,13 @@ const WORKING_PLATFORMS: WorkingPlatform[] = [
     iconBg: 'bg-[#1769ff]/20',
     textColor: 'text-[#1769ff]',
     borderColor: 'border-[#1769ff]/50',
-    url: 'https://www.behance.net/solomonelijah',
+    url: 'https://www.behance.net/solomonelijah05',
     icon: (
       <svg className="w-5 h-5 fill-current text-[#1769ff]" viewBox="0 0 24 24">
         <path d="M22 7h-7v-2h7v2zm1.726 10c0 2.174-1.802 4-4.226 4-2.822 0-4.5-1.908-4.5-4.5 0-2.617 1.761-4.5 4.5-4.5 2.502 0 4.226 1.767 4.226 4.364 0 .227-.016.438-.035.636h-6.868c.088 1.13.916 1.8 2.177 1.8 1.05 0 1.745-.48 2.059-1.22l2.667.42zm-4.226-5.8c-1.127 0-1.892.68-2.062 1.6h4.122c-.085-.92-.79-1.6-2.06-1.6zm-10.5 6.8c1.378 0 2.5-.788 2.5-2 0-.825-.494-1.472-1.222-1.745.541-.282.922-.84.922-1.555 0-1.18-.988-1.9-2.2-1.9h-4.2v7.2h4.2zm-2.2-5.4h1.8c.552 0 1 .313 1 .8 0 .486-.448.8-1 .8h-1.8v-1.6zm0 3.2h2c.607 0 1.1.358 1.1.9 0 .542-.493.9-1.1.9h-2v-1.8z" />
       </svg>
     ),
     stats: 'Design Portfolio • High Res Visuals'
-  },
-  {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    role: 'Professional Profile & Endorsements',
-    badge: '💼 Verified Network',
-    description: 'Connect directly with Solomon Elijah, view client testimonials, work history, and industry articles.',
-    iconBg: 'bg-[#0a66c2]/20',
-    textColor: 'text-[#0a66c2]',
-    borderColor: 'border-[#0a66c2]/50',
-    url: 'https://www.linkedin.com/in/solomon-elijah',
-    icon: <Linkedin className="w-5 h-5 text-[#0a66c2]" />,
-    stats: 'Direct Networking • B2B Contracts'
   },
   {
     id: 'whatsapp',
@@ -156,26 +142,9 @@ const WORKING_PLATFORMS: WorkingPlatform[] = [
     iconBg: 'bg-[#25D366]/20',
     textColor: 'text-[#25D366]',
     borderColor: 'border-[#25D366]/50',
-    url: 'https://wa.me/2349021234567?text=Hi%20Solomon,%20I%20saw%20your%20website%20and%20want%20to%20discuss%20a%20project.',
+    url: 'https://wa.me/17828592148',
     icon: <PhoneCall className="w-5 h-5 text-[#25D366]" />,
     stats: 'Mobile Chat • Voice & Project Briefing'
-  },
-  {
-    id: 'fiverr',
-    name: 'Fiverr Pro',
-    role: 'Ecommerce & Custom Web Redesign',
-    badge: '🚀 Level 2 Verified',
-    description: 'Order structured gig packages for Shopify theme setup, landing page design, and speed optimization.',
-    iconBg: 'bg-[#1dbf73]/20',
-    textColor: 'text-[#1dbf73]',
-    borderColor: 'border-[#1dbf73]/50',
-    url: 'https://www.fiverr.com/s/3kYzb2',
-    icon: (
-      <svg className="w-5 h-5 fill-current text-[#1dbf73]" viewBox="0 0 24 24">
-        <path d="M23 12c0 6.075-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1s11 4.925 11 11zm-7.2 4.8h-2.1v-4.5H12v4.5H9.9v-6.9h2.1v1.1c.5-.8 1.4-1.2 2.3-1.2h1.5v2.4h-1.2c-.6 0-.9.3-.9.9v3.7zm2.4-6.9h2.1v6.9h-2.1v-6.9zm1-2.1c-.7 0-1.2-.5-1.2-1.2s.5-1.2 1.2-1.2 1.2.5 1.2 1.2-.5 1.2-1.2 1.2z" />
-      </svg>
-    ),
-    stats: 'Fixed Packages • Fast Turnaround'
   },
   {
     id: 'github',
@@ -186,7 +155,7 @@ const WORKING_PLATFORMS: WorkingPlatform[] = [
     iconBg: 'bg-white/10',
     textColor: 'text-slate-200',
     borderColor: 'border-white/30',
-    url: 'https://github.com/solomonelijah',
+    url: 'https://github.com/Solomon448',
     icon: <FileCode2 className="w-5 h-5 text-slate-200" />,
     stats: 'Open Source • Clean Architecture'
   },
@@ -200,12 +169,11 @@ export const WhatsAppChatbot: React.FC<{
   const [faqSearch, setFaqSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [expandedFaqId, setExpandedFaqId] = useState<string | null>('faq-1');
-
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: '1',
       sender: 'ai',
-      text: '👋 Hello! I am Solomon Elijah’s AI Assistant. You can chat with me, hire Solomon directly via Upwork/LinkedIn, or view quick FAQs!',
+      text: '👋 Hello! I am Solomon Elijah’s AI Assistant. You can chat with me, hire Solomon directly via Upwork/Behance, or view quick FAQs!',
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -224,7 +192,7 @@ export const WhatsAppChatbot: React.FC<{
     }
   }, [messages, isOpen, isTyping, activeTab]);
 
-  const directWhatsAppUrl = 'https://wa.me/2349021234567?text=Hi%20Solomon,%20I%20am%20interested%20in%20working%20with%20you%20on%20my%20website.';
+  const directWhatsAppUrl = 'https://wa.me/17828592148';
 
   const handleSendMessage = (customText?: string) => {
     const textToSend = customText || input;
@@ -242,13 +210,13 @@ export const WhatsAppChatbot: React.FC<{
     setIsTyping(true);
 
     setTimeout(() => {
-      let replyText = "I'd be glad to help! Solomon specializes in Shopify redesigns, WordPress builds, and conversion optimization. You can hire him on Upwork, Behance, LinkedIn, or message him directly on WhatsApp!";
+      let replyText = "I'd be glad to help! Solomon specializes in Shopify redesigns, WordPress builds, and conversion optimization. You can hire him on Upwork, Behance, or message him directly on WhatsApp!";
       const lower = textToSend.toLowerCase();
 
       if (lower.includes('upwork') || lower.includes('contract') || lower.includes('escrow')) {
         replyText = "Yes! Solomon is a Top Rated freelancer on Upwork with 100% Job Success. You can hire him directly on Upwork with fixed or hourly contracts.";
       } else if (lower.includes('price') || lower.includes('cost') || lower.includes('budget') || lower.includes('fee')) {
-        replyText = "Packages start at $750 for landing pages, $1,800 for full custom Shopify stores, and $3,500 for custom enterprise sites with WhatsApp AI integration.";
+        replyText = "Packages start at $250 for landing pages, $1,000 for full custom Shopify stores, and $2,500 for custom enterprise sites with WhatsApp AI integration.";
       } else if (lower.includes('timeline') || lower.includes('time') || lower.includes('days') || lower.includes('weeks')) {
         replyText = "Most projects launch within 5 to 14 business days, depending on scope and requirements.";
       } else if (lower.includes('contact') || lower.includes('call') || lower.includes('meet') || lower.includes('book')) {
@@ -341,7 +309,7 @@ export const WhatsAppChatbot: React.FC<{
             {/* Platform Quick Badges Row inside Header */}
             <div className="flex items-center gap-1.5 pt-1 overflow-x-auto no-scrollbar">
               <a
-                href="https://www.upwork.com/freelancers/~0158a74e50e938fcf5"
+                href="https://www.upwork.com/freelancers/~014303d553abe99f4d"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-2 py-1 rounded-lg bg-[#14a800]/15 border border-[#14a800]/40 text-[10px] font-mono font-bold text-[#14a800] hover:bg-[#14a800] hover:text-white transition-all flex items-center gap-1 shrink-0"
@@ -351,22 +319,12 @@ export const WhatsAppChatbot: React.FC<{
               </a>
 
               <a
-                href="https://www.behance.net/solomonelijah"
+                href="https://www.behance.net/solomonelijah05"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-2 py-1 rounded-lg bg-[#1769ff]/15 border border-[#1769ff]/40 text-[10px] font-mono font-bold text-[#1769ff] hover:bg-[#1769ff] hover:text-white transition-all flex items-center gap-1 shrink-0"
               >
                 <span>BEHANCE</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/solomon-elijah"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2 py-1 rounded-lg bg-[#0a66c2]/15 border border-[#0a66c2]/40 text-[10px] font-mono font-bold text-[#0a66c2] hover:bg-[#0a66c2] hover:text-white transition-all flex items-center gap-1 shrink-0"
-              >
-                <span>LINKEDIN</span>
                 <ArrowUpRight className="w-3 h-3" />
               </a>
 
@@ -475,7 +433,7 @@ export const WhatsAppChatbot: React.FC<{
               {/* Quick Action Chips for Working Platforms */}
               <div className="px-3 py-2 bg-[#0a0f11] border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar">
                 <a
-                  href="https://www.upwork.com/freelancers/~0158a74e50e938fcf5"
+                  href="https://www.upwork.com/freelancers/~014303d553abe99f4d"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-2.5 py-1 rounded-full bg-[#14a800]/20 border border-[#14a800]/50 text-[11px] font-mono font-bold text-[#14a800] hover:bg-[#14a800] hover:text-white whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1"
@@ -483,20 +441,12 @@ export const WhatsAppChatbot: React.FC<{
                   💚 Hire on Upwork
                 </a>
                 <a
-                  href="https://www.behance.net/solomonelijah"
+                  href="https://www.behance.net/solomonelijah05"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-2.5 py-1 rounded-full bg-[#1769ff]/20 border border-[#1769ff]/50 text-[11px] font-mono font-bold text-[#1769ff] hover:bg-[#1769ff] hover:text-white whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1"
                 >
                   🎨 View Behance
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/solomon-elijah"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-full bg-[#0a66c2]/20 border border-[#0a66c2]/50 text-[11px] font-mono font-bold text-[#0a66c2] hover:bg-[#0a66c2] hover:text-white whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1"
-                >
-                  💼 LinkedIn Profile
                 </a>
                 <button
                   onClick={() => handleSendMessage('What are your Shopify design prices?')}
@@ -532,7 +482,7 @@ export const WhatsAppChatbot: React.FC<{
 
                 <div className="grid grid-cols-2 gap-2">
                   <a
-                    href="https://www.upwork.com/freelancers/~0158a74e50e938fcf5"
+                    href="https://www.upwork.com/freelancers/~014303d553abe99f4d"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-2 px-3 rounded-xl bg-[#14a800] hover:bg-[#118f00] text-white font-extrabold text-[11px] font-mono uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-md"
