@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Logo } from './Logo';
 import { 
   ArrowUp, 
@@ -15,7 +15,9 @@ import {
   PhoneCall,
   Layout,
   Code2,
-  CheckCircle2
+  CheckCircle2,
+  Copy,
+  Check
 } from 'lucide-react';
 
 interface SocialProfile {
@@ -30,6 +32,17 @@ interface SocialProfile {
 }
 
 export const Footer: React.FC = () => {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigator.clipboard.writeText('solomonelijah332@gmail.com');
+    setCopiedEmail(true);
+    setTimeout(() => {
+      setCopiedEmail(false);
+    }, 2000);
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -263,11 +276,31 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="space-y-3 font-mono text-xs text-slate-300">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.02] border border-white/5">
                 <span className="text-slate-400 font-bold">PRIMARY EMAIL</span>
-                <a href="mailto:solomonelijah332@gmail.com" className="text-[#0eb0a4] hover:underline font-bold text-xs sm:text-right">
-                  solomonelijah332@gmail.com
-                </a>
+                <div className="flex items-center gap-2">
+                  <a href="mailto:solomonelijah332@gmail.com" className="text-[#0eb0a4] hover:underline font-bold text-xs">
+                    solomonelijah332@gmail.com
+                  </a>
+                  <button
+                    onClick={handleCopyEmail}
+                    type="button"
+                    title="Click to copy email address"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#034A46]/40 hover:bg-[#034A46] text-[#0eb0a4] border border-[#0eb0a4]/30 text-[10px] font-mono font-bold transition-all cursor-pointer shrink-0"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-3 h-3 text-emerald-400" />
+                        <span className="text-emerald-400">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-3 rounded-xl bg-white/[0.02] border border-white/5">

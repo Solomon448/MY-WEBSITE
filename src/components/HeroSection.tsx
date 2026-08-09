@@ -30,11 +30,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
       </div>
 
       {/* MAIN HERO COMPOSITION (Reference Image Pixel-Inspired Layout) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 my-auto pt-6 pb-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 my-auto pt-4 sm:pt-6 pb-4">
         
         {/* GIANT BACKDROP TYPOGRAPHY: ELIJDEV BRAND NAME */}
-        <div className="relative w-full text-center select-none overflow-hidden leading-none z-0 mb-[-60px] sm:mb-[-120px] lg:mb-[-180px]">
-          <h1 className="font-bebas text-[110px] sm:text-[200px] md:text-[280px] lg:text-[360px] font-black tracking-tight uppercase leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#034A46]/90 via-[#034A46]/40 to-transparent drop-shadow-[0_10px_30px_rgba(3,74,70,0.3)]">
+        <div className="relative w-full text-center select-none overflow-hidden leading-none z-0 mb-[-40px] sm:mb-[-120px] lg:mb-[-180px]">
+          <h1 className="font-bebas text-[72px] sm:text-[180px] md:text-[250px] lg:text-[340px] font-black tracking-tight uppercase leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#034A46]/90 via-[#034A46]/40 to-transparent drop-shadow-[0_10px_30px_rgba(3,74,70,0.3)]">
             ELIJDEV
           </h1>
         </div>
@@ -43,15 +43,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end relative z-10">
           
           {/* LEFT OVERLAY COLUMN: NAME & BIO */}
-          <div className="lg:col-span-4 space-y-5 text-left order-2 lg:order-1 pt-4 lg:pt-0">
+          <div className="lg:col-span-4 space-y-4 sm:space-y-5 text-left order-2 lg:order-1 pt-2 lg:pt-0">
             {/* Script Accent */}
             <div className="space-y-1">
-              <span className="font-handwriting text-3xl sm:text-4xl text-[#0eb0a4] -rotate-2 inline-block">
+              <span className="font-handwriting text-2xl sm:text-4xl text-[#0eb0a4] -rotate-2 inline-block">
                 Hello, I'm
               </span>
               
               {/* Stacked Giant Name in Condensed Display Font */}
-              <h2 className="font-bebas text-5xl sm:text-7xl lg:text-7xl font-bold tracking-tight text-white uppercase leading-[0.9]">
+              <h2 className="font-bebas text-5xl sm:text-7xl lg:text-7xl font-bold tracking-tight text-white uppercase leading-[0.95] sm:leading-[0.9]">
                 SOLOMON <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#0eb0a4]">
                   ELIJAH
@@ -61,13 +61,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
 
             {/* Subtitle in Brand Color */}
             <div className="inline-block px-3 py-1 rounded bg-[#034A46]/30 border border-[#034A46]/60">
-              <p className="text-xs sm:text-sm font-bold tracking-wider text-[#0eb0a4] uppercase font-mono">
+              <p className="text-[11px] sm:text-sm font-bold tracking-wider text-[#0eb0a4] uppercase font-mono">
                 WEB DESIGNER & SHOPIFY SPECIALIST
               </p>
             </div>
 
             {/* Bio Description - Montserrat 14px */}
-            <p className="font-montserrat text-[14px] text-slate-300 leading-relaxed max-w-md">
+            <p className="font-montserrat text-[13px] sm:text-[14px] text-slate-300 leading-relaxed max-w-md">
               I design and build stylish, conversion-focused web experiences that combine creativity with strategy. Passionate about clean design, smooth interactions, and details that make a difference.
             </p>
 
@@ -80,12 +80,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
             </div>
 
             {/* Call To Action Buttons */}
-            <div className="pt-3 flex flex-wrap items-center gap-3">
+            <div className="pt-2 sm:pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 onClick={onViewWork}
                 data-cursor="view"
                 data-cursor-text="WORK"
-                className="group inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#034A46] text-white font-bold text-xs tracking-widest uppercase shadow-[0_10px_30px_rgba(3,74,70,0.5)] hover:bg-[#056a64] hover:shadow-[0_15px_40px_rgba(3,74,70,0.8)] transition-all duration-300 cursor-pointer"
+                className="group w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#034A46] text-white font-bold text-xs tracking-widest uppercase shadow-[0_10px_30px_rgba(3,74,70,0.5)] hover:bg-[#056a64] hover:shadow-[0_15px_40px_rgba(3,74,70,0.8)] transition-all duration-300 cursor-pointer"
               >
                 <span>VIEW MY WORK</span>
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -93,7 +93,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
 
               <button
                 onClick={onStartProject}
-                className="group inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#12181a] text-white font-bold text-xs tracking-widest uppercase border border-white/15 hover:border-[#0eb0a4]/60 hover:bg-[#182224] transition-all duration-300 cursor-pointer"
+                className="group w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#12181a] text-white font-bold text-xs tracking-widest uppercase border border-white/15 hover:border-[#0eb0a4]/60 hover:bg-[#182224] transition-all duration-300 cursor-pointer"
               >
                 <span>START A PROJECT</span>
               </button>

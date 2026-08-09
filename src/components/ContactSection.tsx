@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar as CalendarIcon, Clock, CheckCircle2, Mail, Sparkles, AlertCircle, PhoneCall, ArrowRight, Shield, User, Globe, MessageSquare } from 'lucide-react';
+import { Calendar as CalendarIcon, Clock, CheckCircle2, Mail, Sparkles, AlertCircle, PhoneCall, ArrowRight, Shield, User, Globe, MessageSquare, Copy, Check } from 'lucide-react';
 
 interface DirectBookingSectionProps {
   preselectedService?: string;
@@ -86,6 +86,16 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
   const [bookingId, setBookingId] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigator.clipboard.writeText('solomonelijah332@gmail.com');
+    setCopiedEmail(true);
+    setTimeout(() => {
+      setCopiedEmail(false);
+    }, 2000);
+  };
 
   const validate = () => {
     const errs: { [key: string]: string } = {};
@@ -205,18 +215,38 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                 <p className="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest">
                   DIRECT ENQUIRIES & WHATSAPP
                 </p>
-                <a
-                  href="mailto:solomonelijah332@gmail.com"
-                  className="flex items-center gap-2.5 font-mono text-sm font-bold text-[#0eb0a4] hover:underline"
-                >
-                  <Mail className="w-4 h-4 shrink-0" />
-                  <span>solomonelijah332@gmail.com</span>
-                </a>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-[#080d0f] border border-white/10">
+                  <a
+                    href="mailto:solomonelijah332@gmail.com"
+                    className="flex items-center gap-2 font-mono text-xs sm:text-sm font-bold text-[#0eb0a4] hover:underline"
+                  >
+                    <Mail className="w-4 h-4 shrink-0 text-[#0eb0a4]" />
+                    <span className="truncate">solomonelijah332@gmail.com</span>
+                  </a>
+                  <button
+                    onClick={handleCopyEmail}
+                    type="button"
+                    title="Click to copy email address"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#034A46]/50 hover:bg-[#034A46] text-[#0eb0a4] border border-[#0eb0a4]/40 text-xs font-mono font-bold transition-all cursor-pointer shadow-sm shrink-0"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-400">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Click to Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
                 <a
                   href="https://wa.me/17828592148"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 font-mono text-sm font-bold text-[#25D366] hover:underline"
+                  className="flex items-center gap-2.5 font-mono text-sm font-bold text-[#25D366] hover:underline pt-1"
                 >
                   <MessageSquare className="w-4 h-4 shrink-0" />
                   <span>+1 (782) 859-2148 (WhatsApp Direct)</span>
