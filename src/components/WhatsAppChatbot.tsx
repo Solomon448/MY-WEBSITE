@@ -65,7 +65,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-2',
     category: 'Pricing',
     question: 'What are your payment terms and pricing tiers?',
-    answer: 'We operate on a 50% upfront deposit and 50% upon final launch approval. Starter packages begin at $250, Shopify Pro at $1,000, and Enterprise AI at $2,500.',
+    answer: 'We operate on a 50% upfront deposit and 50% upon final launch approval. Starter packages begin at $250, Redesigns at $500, Shopify Growth at $1,000, and Enterprise AI at $2,500.',
     icon: <DollarSign className="w-4 h-4 text-emerald-400" />,
   },
   {
@@ -216,7 +216,7 @@ export const WhatsAppChatbot: React.FC<{
       if (lower.includes('upwork') || lower.includes('contract') || lower.includes('escrow')) {
         replyText = "Yes! Solomon is a Top Rated freelancer on Upwork with 100% Job Success. You can hire him directly on Upwork with fixed or hourly contracts.";
       } else if (lower.includes('price') || lower.includes('cost') || lower.includes('budget') || lower.includes('fee')) {
-        replyText = "Packages start at $250 for landing pages, $1,000 for full custom Shopify stores, and $2,500 for custom enterprise sites with WhatsApp AI integration.";
+        replyText = "Packages start at $250 for landing pages, $500 for website & store redesigns, $1,000 for full custom Shopify stores, and $2,500 for custom enterprise sites with WhatsApp AI integration.";
       } else if (lower.includes('timeline') || lower.includes('time') || lower.includes('days') || lower.includes('weeks')) {
         replyText = "Most projects launch within 5 to 14 business days, depending on scope and requirements.";
       } else if (lower.includes('contact') || lower.includes('call') || lower.includes('meet') || lower.includes('book')) {

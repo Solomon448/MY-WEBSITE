@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Check, Sparkles, Zap, Shield, ArrowRight, Bot, HelpCircle } from 'lucide-react';
+import { Check, Sparkles, Zap, Shield, ArrowRight } from 'lucide-react';
 
 interface PricingPlan {
   id: string;
@@ -19,7 +19,7 @@ const PLANS: PricingPlan[] = [
     name: 'STARTER / LANDING',
     priceOneTime: '$250',
     priceMonthly: '$70/mo',
-    tagline: 'Ideal for single-product Shopify launches, brand landing pages, and small businesses.',
+    tagline: 'Ideal for single-product Shopify launches, brand landing pages, and small business sites.',
     features: [
       'Custom Shopify or WordPress 1-Page Layout',
       'Fully Mobile Responsive & Fast Loading',
@@ -32,6 +32,24 @@ const PLANS: PricingPlan[] = [
     serviceKey: 'Shopify Website Design',
   },
   {
+    id: 'redesign',
+    name: 'WEBSITE & STORE REDESIGN',
+    badge: 'HIGH CONVERSION',
+    priceOneTime: '$500',
+    priceMonthly: '$140/mo',
+    tagline: 'Transform your existing sluggish or outdated site into a modern, high-converting store.',
+    features: [
+      'Complete Visual & UI/UX Design Facelift',
+      'Shopify or WordPress Theme Modernization',
+      'Mobile Responsiveness & Speed Optimization (85+)',
+      'Conversion Rate Optimization (CRO) Tweaks',
+      'Improved Navigation & Product Page Layouts',
+      'Content, Products & Media Asset Migration',
+      '7-10 Days Delivery + 14 Days Support',
+    ],
+    serviceKey: 'Website Redesign & CRO',
+  },
+  {
     id: 'growth',
     name: 'SHOPIFY ECOMMERCE GROWTH',
     badge: 'MOST POPULAR',
@@ -40,12 +58,12 @@ const PLANS: PricingPlan[] = [
     priceMonthly: '$280/mo',
     tagline: 'Complete high-converting Shopify store customized to turn visitors into repeat buyers.',
     features: [
-      'Bespoke Shopify / Ecommerce Design Architecture',
-      'Custom Product Pages with Upsell & Cross-sell Triggers',
-      'Mobile-First Touch Architecture & Speed Optimization (90+)',
-      'Custom Brand Banners, Icons & High-Impact Visuals',
-      'Payment Gateways, Shipping Rates & Multi-Currency',
-      'Email Marketing & Abandoned Cart Recovery Integration',
+      'Bespoke Shopify / Ecommerce Architecture',
+      'Custom Product Pages with Upsell & Cross-sells',
+      'Mobile-First Touch & Speed Optimization (90+)',
+      'Custom Brand Banners, Icons & Visual Assets',
+      'Payment Gateways, Shipping Rates & Currencies',
+      'Email Marketing & Abandoned Cart Integration',
       '14 Days Delivery + 30 Days Free Dedicated Support',
     ],
     serviceKey: 'Ecommerce Website Design',
@@ -58,13 +76,13 @@ const PLANS: PricingPlan[] = [
     priceMonthly: '$650/mo',
     tagline: 'Full-stack custom web platform integrated with custom WhatsApp AI Chatbot assistant.',
     features: [
-      'Advanced Custom Web App or Large Store Infrastructure',
-      'WhatsApp AI Chatbot Integration for Automated Sales & FAQs',
-      'Advanced Conversion Rate Optimization (CRO) & Funnels',
-      'Interactive 3D Elements, Animations & Smooth Transitions',
+      'Advanced Web App or Large Store Infrastructure',
+      'WhatsApp AI Chatbot for Automated Sales & Support',
+      'Advanced Conversion Optimization & Funnels',
+      'Interactive 3D Elements & Smooth Motion FX',
       'CRM, ERP & Custom API Integration',
-      'VIP Priority Support & Monthly Strategy Consultation',
-      'Dedicated 21 Days Timeline with Direct VIP Access',
+      'VIP Priority Support & Monthly Consultations',
+      'Dedicated 21 Days Timeline with VIP Access',
     ],
     serviceKey: 'WhatsApp AI Chatbot & Automation',
   },
@@ -74,7 +92,7 @@ const PLANS: PricingPlan[] = [
 const TiltCard: React.FC<{
   plan: PricingPlan;
   isMonthly: boolean;
-  onSelectPlan: (serviceKey: string, planName: string) => void;
+  onSelectPlan: (serviceKey: string, planName?: string) => void;
 }> = ({ plan, isMonthly, onSelectPlan }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
@@ -90,16 +108,15 @@ const TiltCard: React.FC<{
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    // Calculate rotation (-12deg to +12deg)
-    const rx = ((y - centerY) / centerY) * -10;
-    const ry = ((x - centerX) / centerX) * 10;
+    const rx = ((y - centerY) / centerY) * -8;
+    const ry = ((x - centerX) / centerX) * 8;
 
     setRotateX(rx);
     setRotateY(ry);
     setGlarePos({
       x: (x / rect.width) * 100,
       y: (y / rect.height) * 100,
-      opacity: 0.25,
+      opacity: 0.2,
     });
   };
 
@@ -121,73 +138,70 @@ const TiltCard: React.FC<{
           transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`,
           transition: 'transform 0.15s cubic-bezier(0.1, 1, 0.1, 1)',
         }}
-        className={`relative h-full rounded-3xl p-8 flex flex-col justify-between preserve-3d transition-all duration-300 ${
+        className={`relative h-full rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between preserve-3d transition-all duration-300 ${
           plan.popular
-            ? 'bg-gradient-to-b from-[#0e1b1a] via-[#0c1415] to-[#07090b] border-2 border-[#0eb0a4] shadow-[0_0_40px_rgba(14,176,164,0.2)]'
-            : 'bg-[#0e1214] border border-white/10 hover:border-[#0eb0a4]/50 shadow-xl'
+            ? 'bg-gradient-to-b from-[#0e1f1d] via-[#0a1617] to-[#07090b] border-2 border-[#0eb0a4] shadow-[0_10px_40px_rgba(14,176,164,0.25)]'
+            : 'bg-[#0d1113] border border-white/10 hover:border-[#0eb0a4]/50 shadow-xl hover:shadow-2xl'
         }`}
       >
         {/* Interactive 3D Specular Glare Overlay */}
         <div
-          className="pointer-events-none absolute inset-0 rounded-3xl transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 rounded-2xl sm:rounded-3xl transition-opacity duration-300"
           style={{
             background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(14, 176, 164, ${glarePos.opacity}), transparent 60%)`,
           }}
         />
 
         <div>
-          {/* Badge */}
-          <div className="flex items-center justify-between mb-6">
-            <span className="font-mono text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase">
+          {/* Header & Badges */}
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <span className="font-mono text-[11px] font-extrabold tracking-widest text-[#0eb0a4] uppercase">
               {plan.id.toUpperCase()}
             </span>
             {plan.badge && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#034A46] text-white border border-[#0eb0a4] text-[10px] font-mono font-bold tracking-wider uppercase shadow-md">
-                <Sparkles className="w-3 h-3 text-[#0eb0a4]" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#034A46] text-white border border-[#0eb0a4]/80 text-[9px] font-mono font-bold tracking-wider uppercase shadow-sm">
+                <Sparkles className="w-2.5 h-2.5 text-[#0eb0a4]" />
                 {plan.badge}
               </span>
             )}
           </div>
 
           {/* Plan Name */}
-          <h3 className="font-display text-xl font-bold text-white mb-2">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2 min-h-[44px] flex items-center">
             {plan.name}
           </h3>
 
-          {/* Description - Montserrat 14px */}
-          <p className="font-montserrat text-[14px] text-slate-400 leading-relaxed mb-6">
+          {/* Description */}
+          <p className="font-montserrat text-xs text-slate-400 leading-relaxed min-h-[48px]">
             {plan.tagline}
           </p>
 
-          {/* Price */}
-          <div className="mb-8 pb-6 border-b border-white/10">
-            <div className="flex items-baseline gap-2">
-              <span className="font-mono text-4xl sm:text-5xl font-extrabold text-white">
+          {/* Highlighted Price Card Container */}
+          <div className="my-5 p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col justify-center items-start gap-1">
+            <div className="flex items-baseline gap-1.5 w-full justify-between">
+              <span className="font-mono text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 {isMonthly ? plan.priceMonthly : plan.priceOneTime}
               </span>
-              <span className="font-montserrat text-[14px] text-slate-400">
-                {isMonthly ? '/ month retainer' : 'fixed project rate'}
+              <span className="font-mono text-[10px] font-bold text-[#0eb0a4] uppercase px-2 py-0.5 rounded bg-[#034A46]/50 border border-[#0eb0a4]/30">
+                {isMonthly ? 'Retainer' : 'Fixed Rate'}
               </span>
             </div>
-            {!isMonthly && (
-              <p className="font-montserrat text-[12px] text-[#0eb0a4] font-medium mt-1">
-                ✓ No hidden fees • Clear milestone deliverables
-              </p>
-            )}
+            <p className="font-montserrat text-[11px] text-slate-400 mt-1">
+              {isMonthly ? 'Billed monthly • Cancel anytime' : 'One-time payment • Milestone billing'}
+            </p>
           </div>
 
           {/* Features List */}
-          <div className="space-y-3.5 mb-8">
-            <p className="font-mono text-xs font-bold text-slate-300 uppercase tracking-wider">
+          <div className="space-y-3 mb-6">
+            <p className="font-mono text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">
               WHAT’S INCLUDED:
             </p>
             {plan.features.map((feature, idx) => (
-              <div key={idx} className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-[#034A46]/40 border border-[#0eb0a4]/50 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 text-[#0eb0a4]" />
+              <div key={idx} className="flex items-start gap-2.5">
+                <div className="w-4 h-4 rounded-full bg-[#034A46]/60 border border-[#0eb0a4] flex items-center justify-center shrink-0 mt-0.5">
+                  <Check className="w-2.5 h-2.5 text-[#0eb0a4]" />
                 </div>
-                {/* Description Text Montserrat 14px */}
-                <span className="font-montserrat text-[14px] text-slate-300 leading-snug">
+                <span className="font-montserrat text-xs text-slate-300 leading-snug">
                   {feature}
                 </span>
               </div>
@@ -198,9 +212,9 @@ const TiltCard: React.FC<{
         {/* CTA Button */}
         <button
           onClick={() => onSelectPlan(plan.serviceKey, plan.name)}
-          className={`w-full py-4 rounded-xl font-extrabold text-xs tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-lg ${
+          className={`w-full py-3.5 px-4 rounded-xl font-mono font-bold text-xs tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-md ${
             plan.popular
-              ? 'bg-[#034A46] text-white border border-[#0eb0a4] hover:bg-[#056a64] hover:shadow-[0_0_20px_rgba(14,176,164,0.4)]'
+              ? 'bg-[#0eb0a4] text-[#07090b] hover:bg-white font-black shadow-[0_0_20px_rgba(14,176,164,0.4)]'
               : 'bg-[#141b1d] border border-white/15 text-white hover:bg-[#034A46] hover:border-[#0eb0a4]'
           }`}
           data-cursor="hover"
@@ -214,36 +228,34 @@ const TiltCard: React.FC<{
 };
 
 export const PricingSection: React.FC<{
-  onSelectPlanBooking: (serviceKey: string, planName: string) => void;
+  onSelectPlanBooking: (serviceKey: string, planName?: string) => void;
 }> = ({ onSelectPlanBooking }) => {
   const [isMonthly, setIsMonthly] = useState(false);
 
   return (
-    <section id="pricing" className="py-24 bg-[#07090b] relative overflow-hidden border-b border-white/10 text-white">
+    <section id="pricing" className="py-20 sm:py-28 bg-[#07090b] relative overflow-hidden border-b border-white/10 text-white">
       {/* Background glow effects */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#034A46]/20 rounded-full blur-[180px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-mono">
             <Zap className="w-3.5 h-3.5" />
             TRANSPARENT PRICING
           </div>
 
-          {/* Heading 45px */}
-          <h2 className="section-heading text-[30px] sm:text-[45px] text-white">
+          <h2 className="section-heading text-3xl sm:text-5xl text-white font-display font-bold tracking-tight">
             Simple, Transparent Investment Plans.
           </h2>
 
-          {/* Description Montserrat 14px */}
-          <p className="section-desc font-montserrat text-[14px]">
-            Choose a fixed project rate or flexible monthly retainer. Every plan includes complete source files, mobile optimization, conversion strategy, and dedicated support.
+          <p className="font-montserrat text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Choose a fixed project rate or flexible monthly retainer. Every plan includes complete source code, mobile optimization, conversion strategy, and dedicated support.
           </p>
 
           {/* Billing Switcher */}
-          <div className="inline-flex items-center gap-3 p-1.5 rounded-full bg-[#0e1214] border border-white/15 mt-6">
+          <div className="inline-flex items-center gap-2 p-1.5 rounded-full bg-[#0e1214] border border-white/15 mt-4">
             <button
               onClick={() => setIsMonthly(false)}
               className={`px-5 py-2.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
@@ -269,7 +281,7 @@ export const PricingSection: React.FC<{
         </div>
 
         {/* 3D Cursor Movement Pricing Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-14">
           {PLANS.map((plan) => (
             <TiltCard
               key={plan.id}
@@ -290,7 +302,7 @@ export const PricingSection: React.FC<{
               <h4 className="font-display font-bold text-white text-base">
                 100% Satisfaction & On-Time Guarantee
               </h4>
-              <p className="font-montserrat text-[14px] text-slate-400">
+              <p className="font-montserrat text-xs sm:text-sm text-slate-400 mt-0.5">
                 Clear milestones, weekly progress demos, and fixed quotes with zero surprise charges.
               </p>
             </div>
@@ -300,7 +312,7 @@ export const PricingSection: React.FC<{
             href="https://wa.me/17828592148?text=Hello%20Solomon,%20I'm%20interested%20in%20a%20custom%20quote%20for%20my%20website."
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-xl bg-[#141b1d] border border-white/15 text-xs font-mono font-bold text-slate-200 hover:text-white hover:border-[#0eb0a4] transition-all whitespace-nowrap"
+            className="px-6 py-3 rounded-xl bg-[#141b1d] border border-white/15 text-xs font-mono font-bold text-slate-200 hover:text-white hover:border-[#0eb0a4] transition-all whitespace-nowrap cursor-pointer shrink-0"
           >
             NEED A CUSTOM ENTERPRISE QUOTE?
           </a>
@@ -310,3 +322,4 @@ export const PricingSection: React.FC<{
     </section>
   );
 };
+

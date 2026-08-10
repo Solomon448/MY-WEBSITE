@@ -22,7 +22,7 @@ const AVAILABLE_SERVICES = [
   {
     id: 'redesign',
     name: 'Website Redesign & CRO',
-    price: 'From $250',
+    price: 'From $500',
     turnaround: '10 Days',
   },
   {
