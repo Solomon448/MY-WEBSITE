@@ -85,8 +85,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenAboutModal }) 
               ABOUT ME
             </div>
 
-            {/* Large Heading 45px */}
-            <h2 className="section-heading text-[30px] sm:text-[45px] text-white">
+            {/* Section Heading */}
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
               Designing More Than Websites.
             </h2>
 

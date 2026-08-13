@@ -28,7 +28,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
           <span className="text-xs font-bold font-mono text-[#0eb0a4] uppercase tracking-widest">
             {project.category}
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white">
+          <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-white">
             {project.title}
           </h2>
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 font-mono pt-1">

@@ -120,7 +120,7 @@ const WORKING_PLATFORMS: WorkingPlatform[] = [
     id: 'behance',
     name: 'Behance',
     role: 'UI/UX & Portfolio Showcase',
-    badge: '🎨 50+ Case Studies',
+    badge: '🎨 100+ Case Studies',
     description: 'Explore full high-resolution UI mockups, interactive prototypes, and behind-the-scenes design case studies.',
     iconBg: 'bg-[#1769ff]/20',
     textColor: 'text-[#1769ff]',

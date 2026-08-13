@@ -37,9 +37,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               <Sparkles className="w-3.5 h-3.5" />
               WHAT I DO
             </div>
-            <h2 className="section-heading text-[30px] sm:text-[45px] text-white">
-              Digital Experiences Built <br className="hidden sm:inline" />
-              For Business Growth.
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+              Digital Experiences Built For Business Growth.
             </h2>
           </div>
           <p className="section-desc font-montserrat text-[14px] sm:text-[16px] max-w-md text-slate-300">
@@ -72,7 +71,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 </div>
 
                 {/* Service Title */}
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-[#0eb0a4] transition-colors">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-[#0eb0a4] transition-colors">
                   {service.title}
                 </h3>
 

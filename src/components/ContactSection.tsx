@@ -157,8 +157,8 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
             DIRECT ONLINE BOOKING
           </div>
 
-          {/* Heading size 45px */}
-          <h2 className="section-heading text-[30px] sm:text-[45px] text-white">
+          {/* Heading */}
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
             Book Your Service Directly On The Website.
           </h2>
 
@@ -173,7 +173,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
           {/* Left Summary & Info Column */}
           <div className="lg:col-span-5 space-y-6">
             <div className="p-8 rounded-3xl bg-[#0e1214] border border-white/10 space-y-6 shadow-xl">
-              <h3 className="font-display text-2xl font-bold text-white flex items-center gap-2">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                 <Shield className="w-6 h-6 text-[#0eb0a4]" />
                 Why Book Directly?
               </h3>

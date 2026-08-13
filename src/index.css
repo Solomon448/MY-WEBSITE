@@ -21,9 +21,19 @@
   }
   .section-heading {
     font-family: 'Syne', sans-serif;
-    font-size: 45px;
-    line-height: 1.15;
+    font-size: 24px;
+    line-height: 1.25;
     font-weight: 800;
+  }
+  @media (min-width: 640px) {
+    .section-heading {
+      font-size: 30px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-heading {
+      font-size: 38px;
+    }
   }
   .section-desc {
     font-family: 'Montserrat', sans-serif;

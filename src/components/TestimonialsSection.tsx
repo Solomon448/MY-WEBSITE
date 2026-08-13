@@ -29,9 +29,8 @@ export const TestimonialsSection: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5" />
               CLIENT FEEDBACK
             </div>
-            <h2 className="section-heading text-[30px] sm:text-[45px] text-white">
-              Trusted By Businesses <br className="hidden sm:inline" />
-              That Want To Grow.
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+              Trusted By Businesses That Want To Grow.
             </h2>
           </div>
 

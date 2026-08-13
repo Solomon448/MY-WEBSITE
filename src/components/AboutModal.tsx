@@ -32,7 +32,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, onStart
             <span className="text-xs font-bold font-mono text-[#0eb0a4] uppercase tracking-widest">
               MEET THE DESIGNER
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
               Solomon Elijah
             </h2>
             <p className="text-xs text-slate-400 font-mono">Web Designer & Shopify Specialist</p>

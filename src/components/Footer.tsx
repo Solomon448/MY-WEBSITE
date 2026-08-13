@@ -144,7 +144,7 @@ export const Footer: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5" />
               LET’S BUILD SOMETHING EXTRAORDINARY
             </div>
-            <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white">
               Ready to elevate your online business revenue?
             </h3>
             <p className="font-montserrat text-sm text-slate-300 max-w-xl">

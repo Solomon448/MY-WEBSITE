@@ -246,7 +246,7 @@ export const PricingSection: React.FC<{
             TRANSPARENT PRICING
           </div>
 
-          <h2 className="section-heading text-3xl sm:text-5xl text-white font-display font-bold tracking-tight">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
             Simple, Transparent Investment Plans.
           </h2>
 

@@ -28,7 +28,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
           <span className="font-mono text-xs font-bold text-[#0eb0a4] uppercase tracking-widest">
             SERVICE {service.number}
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
             {service.title}
           </h2>
         </div>

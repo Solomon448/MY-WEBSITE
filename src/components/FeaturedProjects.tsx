@@ -29,9 +29,8 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
               <Sparkles className="w-3.5 h-3.5" />
               SELECTED WORK
             </div>
-            <h2 className="section-heading text-[30px] sm:text-[45px] text-white">
-              Websites Built To <br className="hidden sm:inline" />
-              Make An Impact.
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+              Websites Built To Make An Impact.
             </h2>
           </div>
 
@@ -79,7 +78,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
                       <span className="text-xs font-mono text-slate-500">0{index + 1} / 04</span>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-white group-hover:text-[#0eb0a4] transition-colors">
+                    <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-white group-hover:text-[#0eb0a4] transition-colors">
                       {project.title}
                     </h3>
 

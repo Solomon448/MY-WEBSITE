@@ -51,7 +51,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
               </span>
               
               {/* Stacked Giant Name in Condensed Display Font */}
-              <h2 className="font-bebas text-5xl sm:text-7xl lg:text-7xl font-bold tracking-tight text-white uppercase leading-[0.95] sm:leading-[0.9]">
+              <h2 className="font-bebas text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white uppercase leading-[0.95] sm:leading-[0.9]">
                 SOLOMON <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#0eb0a4]">
                   ELIJAH
@@ -167,7 +167,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
               <div className="h-px bg-white/5 w-full"></div>
 
               <div className="flex items-baseline justify-between lg:justify-end lg:gap-4">
-                <span className="font-bebas text-4xl sm:text-5xl font-bold text-[#0eb0a4]">50+</span>
+                <span className="font-bebas text-4xl sm:text-5xl font-bold text-[#0eb0a4]">100+</span>
                 <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 text-right">
                   PROJECTS <br /> COMPLETED
                 </span>

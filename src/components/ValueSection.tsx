@@ -25,9 +25,8 @@ export const ValueSection: React.FC = () => {
           <p className="text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-mono">
             STRATEGIC IMPACT
           </p>
-          <h2 className="section-heading text-[30px] sm:text-[45px] font-extrabold tracking-tight text-white leading-tight">
-            Your Website Should <br className="hidden sm:inline" />
-            Work For Your Business.
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+            Your Website Should Work For Your Business.
           </h2>
           <p className="text-slate-300 text-[14px] sm:text-[16px] font-montserrat leading-relaxed">
             A beautiful website is only the beginning. Every project is designed around clarity, trust, user experience, and conversion.

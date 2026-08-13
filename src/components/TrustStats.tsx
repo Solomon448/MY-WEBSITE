@@ -4,7 +4,7 @@ import { Award, CheckCircle2, ShoppingBag, ShieldCheck } from 'lucide-react';
 export const TrustStats: React.FC = () => {
   const stats = [
     {
-      value: '50+',
+      value: '100+',
       label: 'WEBSITES LAUNCHED',
       subtext: 'High-converting Shopify, WordPress, & custom web applications.',
       icon: <Award className="w-5 h-5 text-[#0eb0a4]" />,

@@ -13,8 +13,8 @@ export const ProcessSection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" />
             HOW I WORK
           </div>
-          <h2 className="section-heading text-[30px] sm:text-[45px] text-white">
-            A Clear Process. <br /> Better Results.
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+            A Clear Process. Better Results.
           </h2>
           <p className="section-desc font-montserrat text-[14px] sm:text-[16px]">
             A transparent, streamlined workflow designed to keep your project on schedule and deliver superior quality without surprises.
@@ -46,7 +46,7 @@ export const ProcessSection: React.FC = () => {
                   </div>
 
                   {/* Step Title */}
-                  <h3 className="font-display text-xl font-bold text-white mb-2 group-hover:text-[#0eb0a4] transition-colors">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-white mb-2 group-hover:text-[#0eb0a4] transition-colors">
                     {step.title}
                   </h3>
 
