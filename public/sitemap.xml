@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://elijdev.netlify.app/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/akfcvfrw/image/upload/v1785854042/F_screen_jp8t3t.png</image:loc>
+      <image:title>ELIJDEV — Solomon Elijah Web Designer &amp; Shopify Specialist</image:title>
+    </image:image>
+  </url>
+</urlset>

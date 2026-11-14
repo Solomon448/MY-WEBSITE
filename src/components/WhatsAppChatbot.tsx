@@ -117,6 +117,19 @@ const WORKING_PLATFORMS: WorkingPlatform[] = [
     stats: 'Verified Freelancer • Direct Escrow'
   },
   {
+    id: 'contra',
+    name: 'Contra',
+    role: 'Independent Freelance Profile',
+    badge: '✦ Commission-Free',
+    description: 'Hire Solomon commission-free on Contra with verified freelance portfolio projects and streamlined contracts.',
+    iconBg: 'bg-violet-500/20',
+    textColor: 'text-violet-300',
+    borderColor: 'border-violet-500/50',
+    url: 'https://contra.com/solomon_oluwasemilole_mkusymka?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=solomon_oluwasemilole_mkusymka',
+    icon: <Sparkles className="w-5 h-5 text-violet-300" />,
+    stats: 'Verified Portfolio • 0% Client Fees'
+  },
+  {
     id: 'behance',
     name: 'Behance',
     role: 'UI/UX & Portfolio Showcase',
@@ -142,9 +155,9 @@ const WORKING_PLATFORMS: WorkingPlatform[] = [
     iconBg: 'bg-[#25D366]/20',
     textColor: 'text-[#25D366]',
     borderColor: 'border-[#25D366]/50',
-    url: 'https://wa.me/17828592148',
+    url: 'https://wa.me/18194867523',
     icon: <PhoneCall className="w-5 h-5 text-[#25D366]" />,
-    stats: 'Mobile Chat • Voice & Project Briefing'
+    stats: '+1 (819) 486-7523 • +234 815 411 0251'
   },
   {
     id: 'github',
@@ -173,7 +186,7 @@ export const WhatsAppChatbot: React.FC<{
     {
       id: '1',
       sender: 'ai',
-      text: '👋 Hello! I am Solomon Elijah’s AI Assistant. You can chat with me, hire Solomon directly via Upwork/Behance, or view quick FAQs!',
+      text: '👋 Hello! I am Solomon Elijah’s AI Assistant. You can chat with me, hire Solomon directly via Upwork/Contra/Behance, or view quick FAQs!',
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -192,7 +205,7 @@ export const WhatsAppChatbot: React.FC<{
     }
   }, [messages, isOpen, isTyping, activeTab]);
 
-  const directWhatsAppUrl = 'https://wa.me/17828592148';
+  const directWhatsAppUrl = 'https://wa.me/18194867523';
 
   const handleSendMessage = (customText?: string) => {
     const textToSend = customText || input;
@@ -210,17 +223,17 @@ export const WhatsAppChatbot: React.FC<{
     setIsTyping(true);
 
     setTimeout(() => {
-      let replyText = "I'd be glad to help! Solomon specializes in Shopify redesigns, WordPress builds, and conversion optimization. You can hire him on Upwork, Behance, or message him directly on WhatsApp!";
+      let replyText = "I'd be glad to help! Solomon specializes in Shopify redesigns, WordPress builds, and conversion optimization. You can hire him on Upwork, Contra, Behance, or message him directly on WhatsApp!";
       const lower = textToSend.toLowerCase();
 
-      if (lower.includes('upwork') || lower.includes('contract') || lower.includes('escrow')) {
-        replyText = "Yes! Solomon is a Top Rated freelancer on Upwork with 100% Job Success. You can hire him directly on Upwork with fixed or hourly contracts.";
+      if (lower.includes('upwork') || lower.includes('contra') || lower.includes('contract') || lower.includes('escrow')) {
+        replyText = "Yes! Solomon is a Top Rated freelancer on Upwork (100% Job Success) and also available commission-free on Contra. You can hire him directly with fixed or hourly contracts.";
       } else if (lower.includes('price') || lower.includes('cost') || lower.includes('budget') || lower.includes('fee')) {
         replyText = "Packages start at $250 for landing pages, $500 for website & store redesigns, $1,000 for full custom Shopify stores, and $2,500 for custom enterprise sites with WhatsApp AI integration.";
       } else if (lower.includes('timeline') || lower.includes('time') || lower.includes('days') || lower.includes('weeks')) {
         replyText = "Most projects launch within 5 to 14 business days, depending on scope and requirements.";
       } else if (lower.includes('contact') || lower.includes('call') || lower.includes('meet') || lower.includes('book')) {
-        replyText = "Awesome! You can click 'START A PROJECT' on the page, book a call directly, or switch to our 'PLATFORMS' tab to hire Solomon on Upwork or message on WhatsApp.";
+        replyText = "Awesome! You can click 'START A PROJECT' on the page, book a call directly, or switch to our 'PLATFORMS' tab to hire Solomon on Upwork/Contra or message on WhatsApp (+1 (819) 486-7523 / +234 815 411 0251).";
       } else if (lower.includes('behance') || lower.includes('portfolio') || lower.includes('work')) {
         replyText = "You can view Solomon's full design portfolio on Behance or check out the Featured Projects section on this website!";
       }
@@ -315,6 +328,16 @@ export const WhatsAppChatbot: React.FC<{
                 className="px-2 py-1 rounded-lg bg-[#14a800]/15 border border-[#14a800]/40 text-[10px] font-mono font-bold text-[#14a800] hover:bg-[#14a800] hover:text-white transition-all flex items-center gap-1 shrink-0"
               >
                 <span>UPWORK</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+
+              <a
+                href="https://contra.com/solomon_oluwasemilole_mkusymka?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=solomon_oluwasemilole_mkusymka"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-1 rounded-lg bg-violet-500/15 border border-violet-500/40 text-[10px] font-mono font-bold text-violet-300 hover:bg-violet-500 hover:text-white transition-all flex items-center gap-1 shrink-0"
+              >
+                <span>CONTRA</span>
                 <ArrowUpRight className="w-3 h-3" />
               </a>
 
@@ -439,6 +462,14 @@ export const WhatsAppChatbot: React.FC<{
                   className="px-2.5 py-1 rounded-full bg-[#14a800]/20 border border-[#14a800]/50 text-[11px] font-mono font-bold text-[#14a800] hover:bg-[#14a800] hover:text-white whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1"
                 >
                   💚 Hire on Upwork
+                </a>
+                <a
+                  href="https://contra.com/solomon_oluwasemilole_mkusymka?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=solomon_oluwasemilole_mkusymka"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 rounded-full bg-violet-500/20 border border-violet-500/50 text-[11px] font-mono font-bold text-violet-300 hover:bg-violet-500 hover:text-white whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1"
+                >
+                  ✦ Hire on Contra
                 </a>
                 <a
                   href="https://www.behance.net/solomonelijah05"

@@ -309,7 +309,7 @@ export const PricingSection: React.FC<{
           </div>
 
           <a
-            href="https://wa.me/17828592148?text=Hello%20Solomon,%20I'm%20interested%20in%20a%20custom%20quote%20for%20my%20website."
+            href="https://wa.me/18194867523?text=Hello%20Solomon,%20I'm%20interested%20in%20a%20custom%20quote%20for%20my%20website."
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-xl bg-[#141b1d] border border-white/15 text-xs font-mono font-bold text-slate-200 hover:text-white hover:border-[#0eb0a4] transition-all whitespace-nowrap cursor-pointer shrink-0"

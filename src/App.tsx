@@ -17,6 +17,7 @@ import { ServiceModal } from './components/ServiceModal';
 import { AboutModal } from './components/AboutModal';
 import { CustomCursor } from './components/CustomCursor';
 import { WhatsAppChatbot } from './components/WhatsAppChatbot';
+import { SeoHead } from './components/SeoHead';
 
 import { Project, Service } from './types';
 
@@ -45,6 +46,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#07090b] text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-[#034A46] selection:text-white">
+      <SeoHead
+        selectedProject={selectedProject}
+        selectedService={selectedService}
+        aboutModalOpen={aboutModalOpen}
+      />
       {/* Custom Interactive Follower Cursor */}
       <CustomCursor />
 

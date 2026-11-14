@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elijdev.netlify.app/sitemap.xml

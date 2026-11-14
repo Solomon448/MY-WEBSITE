@@ -138,7 +138,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
     `Looking forward to building something great together!`
   );
 
-  const directWhatsAppLink = `https://wa.me/17828592148?text=${whatsappMessage}`;
+  const directWhatsAppLink = `https://wa.me/18194867523?text=${whatsappMessage}`;
 
   return (
     <section id="booking" className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10">
@@ -242,15 +242,26 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                     )}
                   </button>
                 </div>
-                <a
-                  href="https://wa.me/17828592148"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 font-mono text-sm font-bold text-[#25D366] hover:underline pt-1"
-                >
-                  <MessageSquare className="w-4 h-4 shrink-0" />
-                  <span>+1 (782) 859-2148 (WhatsApp Direct)</span>
-                </a>
+                <div className="space-y-2 pt-1">
+                  <a
+                    href="https://wa.me/18194867523"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 font-mono text-sm font-bold text-[#25D366] hover:underline"
+                  >
+                    <MessageSquare className="w-4 h-4 shrink-0" />
+                    <span>+1 (819) 486-7523 (WhatsApp Direct)</span>
+                  </a>
+                  <a
+                    href="https://wa.me/2348154110251"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 font-mono text-sm font-bold text-[#25D366] hover:underline"
+                  >
+                    <PhoneCall className="w-4 h-4 shrink-0" />
+                    <span>+234 815 411 0251 (WhatsApp / Phone)</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

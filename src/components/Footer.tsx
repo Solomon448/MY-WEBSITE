@@ -17,7 +17,8 @@ import {
   Code2,
   CheckCircle2,
   Copy,
-  Check
+  Check,
+  Briefcase
 } from 'lucide-react';
 
 interface SocialProfile {
@@ -50,9 +51,19 @@ export const Footer: React.FC = () => {
   const socialProfiles: SocialProfile[] = [
     {
       name: 'WhatsApp',
-      handleOrLabel: '+1 (782) 859-2148',
-      href: 'https://wa.me/17828592148',
+      handleOrLabel: '+1 (819) 486-7523',
+      href: 'https://wa.me/18194867523',
       badge: 'Instant Chat',
+      badgeColor: 'bg-[#25D366]/20 text-[#25D366] border-[#25D366]/30',
+      iconBg: 'bg-[#25D366]/20',
+      iconColor: 'text-[#25D366]',
+      icon: <PhoneCall className="w-4 h-4" />,
+    },
+    {
+      name: 'WhatsApp (NG)',
+      handleOrLabel: '+234 815 411 0251',
+      href: 'https://wa.me/2348154110251',
+      badge: 'Direct Line',
       badgeColor: 'bg-[#25D366]/20 text-[#25D366] border-[#25D366]/30',
       iconBg: 'bg-[#25D366]/20',
       iconColor: 'text-[#25D366]',
@@ -67,6 +78,16 @@ export const Footer: React.FC = () => {
       iconBg: 'bg-emerald-500/20',
       iconColor: 'text-emerald-400',
       icon: <Award className="w-4 h-4" />,
+    },
+    {
+      name: 'Contra',
+      handleOrLabel: 'Verified Freelancer',
+      href: 'https://contra.com/solomon_oluwasemilole_mkusymka?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=solomon_oluwasemilole_mkusymka',
+      badge: 'Commission-Free',
+      badgeColor: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
+      iconBg: 'bg-violet-500/20',
+      iconColor: 'text-violet-300',
+      icon: <Briefcase className="w-4 h-4" />,
     },
     {
       name: 'Calendly',
@@ -163,7 +184,7 @@ export const Footer: React.FC = () => {
               <span>BOOK A CALENDLY CALL</span>
             </a>
             <a
-              href="https://wa.me/17828592148"
+              href="https://wa.me/18194867523"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 text-[#25D366] border border-[#25D366]/40 font-mono text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
@@ -303,11 +324,16 @@ export const Footer: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 p-3 rounded-xl bg-white/[0.02] border border-white/5">
                 <span className="text-slate-400 font-bold">WHATSAPP DIRECT</span>
-                <a href="https://wa.me/17828592148" target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline font-bold text-xs sm:text-right">
-                  +1 (782) 859-2148
-                </a>
+                <div className="flex flex-col sm:items-end gap-1">
+                  <a href="https://wa.me/18194867523" target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline font-bold text-xs">
+                    +1 (819) 486-7523
+                  </a>
+                  <a href="https://wa.me/2348154110251" target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline font-bold text-xs">
+                    +234 815 411 0251
+                  </a>
+                </div>
               </div>
 
               <div className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 text-[11px]">
