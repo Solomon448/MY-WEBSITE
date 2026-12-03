@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { HERO_IMAGE } from '../data/portfolioData';
+import { optimizeCloudinaryImage } from '../utils/media';
 
 interface HeroSectionProps {
   onStartProject: () => void;
@@ -13,10 +14,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
       id="home"
       className="relative min-h-[92vh] sm:min-h-screen pt-24 pb-10 sm:pb-14 flex flex-col justify-between overflow-hidden bg-[#050608] text-white"
     >
-      {/* Subtle Studio Radial Glow Behind Central Portrait */}
+      {/* Subtle Studio Radial Glow Behind Central Portrait (Zero Blur Filter Cost) */}
       <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
-      <div className="absolute top-[22%] left-1/2 -translate-x-1/2 w-[560px] sm:w-[760px] h-[560px] sm:h-[760px] bg-[#034A46]/30 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute top-[34%] left-1/2 -translate-x-1/2 w-[320px] h-[320px] bg-[#0eb0a4]/15 rounded-full blur-[110px] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 42%, rgba(14,176,164,0.16) 0%, rgba(3,74,70,0.24) 24%, rgba(5,6,8,0) 60%)',
+        }}
+      />
 
       {/* CENTER HERO COMPOSITION (Giant Metallic Headline + Overlapping Portrait) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex-1 flex flex-col justify-center items-center pt-4 sm:pt-8">
@@ -37,9 +44,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartProject, onView
             className="relative z-10 -mt-10 sm:-mt-20 md:-mt-28 lg:-mt-36 w-[280px] sm:w-[370px] md:w-[420px] lg:w-[460px] aspect-[4/4.3] flex items-end justify-center cursor-pointer group"
           >
             <img
-              src={HERO_IMAGE}
+              src={optimizeCloudinaryImage(HERO_IMAGE, 900)}
               alt="Solomon Elijah (ELIJDEV) — Web Designer and Shopify Specialist"
               referrerPolicy="no-referrer"
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-contain object-bottom group-hover:scale-[1.03] transition-transform duration-700 drop-shadow-[0_28px_50px_rgba(0,0,0,0.95)]"
             />
             {/* Bottom vignette so portrait blends cleanly into dark canvas */}

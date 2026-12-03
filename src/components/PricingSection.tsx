@@ -233,9 +233,16 @@ export const PricingSection: React.FC<{
   const [isMonthly, setIsMonthly] = useState(false);
 
   return (
-    <section id="pricing" className="py-20 sm:py-28 bg-[#07090b] relative overflow-hidden border-b border-white/10 text-white">
+    <section id="pricing" className="py-20 sm:py-28 bg-[#07090b] relative overflow-hidden border-b border-white/10 text-white section-defer">
       {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#034A46]/20 rounded-full blur-[180px] pointer-events-none"></div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 35%, rgba(3,74,70,0.2), transparent 65%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

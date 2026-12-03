@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TESTIMONIALS } from '../data/portfolioData';
 import { Sparkles, ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
+import { optimizeCloudinaryImage } from '../utils/media';
 
 export const TestimonialsSection: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -16,9 +17,16 @@ export const TestimonialsSection: React.FC = () => {
   const current = TESTIMONIALS[currentIndex];
 
   return (
-    <section className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10">
+    <section className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10 section-defer">
       {/* Background Glow */}
-      <div className="absolute top-1/2 right-10 w-[500px] h-[500px] bg-[#034A46]/20 rounded-full blur-[160px] pointer-events-none"></div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 82% 55%, rgba(3,74,70,0.18), transparent 55%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -66,8 +74,11 @@ export const TestimonialsSection: React.FC = () => {
             <div className="lg:col-span-4 flex flex-col items-start space-y-4">
               <div className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#0eb0a4]/50 shadow-xl">
                 <img
-                  src={current.avatar}
+                  src={optimizeCloudinaryImage(current.avatar, 240)}
                   alt={current.clientName}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -30,7 +30,7 @@ export const TrustStats: React.FC = () => {
   ];
 
   return (
-    <section className="relative z-20 py-12 sm:py-16 bg-[#080b0d] border-y border-white/10">
+    <section className="relative z-20 py-12 sm:py-16 bg-[#080b0d] border-y border-white/10 section-defer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Header Label */}

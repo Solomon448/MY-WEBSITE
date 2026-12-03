@@ -152,9 +152,16 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#050709] border-t border-white/10 text-white pt-16 pb-12 relative overflow-hidden">
+    <footer className="bg-[#050709] border-t border-white/10 text-white pt-16 pb-12 relative overflow-hidden section-defer">
       {/* Background Glow Overlay */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#034A46]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 68% 12%, rgba(3,74,70,0.16), transparent 52%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         

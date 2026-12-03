@@ -4,7 +4,7 @@ import { Sparkles, CheckCircle2 } from 'lucide-react';
 
 export const ProcessSection: React.FC = () => {
   return (
-    <section id="process" className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10">
+    <section id="process" className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10 section-defer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}

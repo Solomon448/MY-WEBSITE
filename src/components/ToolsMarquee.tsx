@@ -6,7 +6,7 @@ export const ToolsMarquee: React.FC = () => {
   const marqueeItems = [...TOOLS_MARQUEE, ...TOOLS_MARQUEE, ...TOOLS_MARQUEE];
 
   return (
-    <section className="py-12 bg-[#080c0e] border-b border-white/10 overflow-hidden relative select-none">
+    <section className="py-12 bg-[#080c0e] border-b border-white/10 overflow-hidden relative select-none section-defer">
       <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#080c0e] to-transparent z-10 pointer-events-none"></div>
       <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#080c0e] to-transparent z-10 pointer-events-none"></div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { Navigation } from './components/Navigation';
 import { HeroSection } from './components/HeroSection';
 import { ShowcaseMarquee } from './components/ShowcaseMarquee';
@@ -13,12 +13,13 @@ import { ToolsMarquee } from './components/ToolsMarquee';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ProjectModal } from './components/ProjectModal';
-import { ServiceModal } from './components/ServiceModal';
-import { AboutModal } from './components/AboutModal';
 import { CustomCursor } from './components/CustomCursor';
 import { WhatsAppChatbot } from './components/WhatsAppChatbot';
 import { SeoHead } from './components/SeoHead';
+
+const ProjectModal = lazy(() => import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal })));
+const ServiceModal = lazy(() => import('./components/ServiceModal').then((m) => ({ default: m.ServiceModal })));
+const AboutModal = lazy(() => import('./components/AboutModal').then((m) => ({ default: m.AboutModal })));
 
 import { Project, Service } from './types';
 
@@ -106,26 +107,32 @@ export default function App() {
       {/* Section 12 — Footer */}
       <Footer />
 
-      {/* Interactive Case Study Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onStartProject={() => handleScrollToBooking()}
-      />
+      {/* Lazy-Loaded Interactive Modals */}
+      <Suspense fallback={null}>
+        {selectedProject && (
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onStartProject={() => handleScrollToBooking()}
+          />
+        )}
 
-      {/* Interactive Service Detail Modal */}
-      <ServiceModal
-        service={selectedService}
-        onClose={() => setSelectedService(null)}
-        onStartProject={() => handleScrollToBooking()}
-      />
+        {selectedService && (
+          <ServiceModal
+            service={selectedService}
+            onClose={() => setSelectedService(null)}
+            onStartProject={() => handleScrollToBooking()}
+          />
+        )}
 
-      {/* Interactive Bio Detail Modal */}
-      <AboutModal
-        isOpen={aboutModalOpen}
-        onClose={() => setAboutModalOpen(false)}
-        onStartProject={() => handleScrollToBooking()}
-      />
+        {aboutModalOpen && (
+          <AboutModal
+            isOpen={aboutModalOpen}
+            onClose={() => setAboutModalOpen(false)}
+            onStartProject={() => handleScrollToBooking()}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

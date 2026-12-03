@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { Project } from '../types';
+import { LazyVideo } from './LazyVideo';
+import { optimizeCloudinaryImage } from '../utils/media';
 
 interface FeaturedProjectsProps {
   onSelectProject: (project: Project) => void;
@@ -20,8 +22,15 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
       id="work"
       className="py-24 sm:py-32 bg-[#050608] relative text-white border-b border-white/10 overflow-x-clip"
     >
-      {/* Subtle Ambient Teal Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-[#034A46]/15 rounded-full blur-[180px] pointer-events-none" />
+      {/* Subtle Ambient Teal Glow (Zero Blur Filter Cost) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 40% at 50% 35%, rgba(3,74,70,0.16), transparent 70%)',
+        }}
+      />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -109,49 +118,47 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
                   <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-3.5 sm:gap-4">
                     <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#12171a] border border-white/10">
                       <img
-                        src={leftTopImg}
+                        src={optimizeCloudinaryImage(leftTopImg, 840)}
                         alt={`${project.title} desktop showcase`}
                         referrerPolicy="no-referrer"
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                       />
                     </div>
                     <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#12171a] border border-white/10">
                       <img
-                        src={leftBottomImg}
+                        src={optimizeCloudinaryImage(leftBottomImg, 840)}
                         alt={`${project.title} secondary mockup`}
                         referrerPolicy="no-referrer"
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                       />
                     </div>
                   </div>
 
-                  {/* Right Column: Large Hero Media (Auto-playing Scroll/Promo Video or High-Res Mockup) */}
+                  {/* Right Column: Large Hero Media (Auto-playing Viewport-Aware Video or High-Res Mockup) */}
                   <div className="md:col-span-7 relative rounded-2xl overflow-hidden bg-[#12171a] border border-white/10 aspect-[16/10] md:aspect-auto md:h-full min-h-[220px] sm:min-h-[340px]">
                     {project.videoUrl ? (
                       <>
-                        <video
+                        <LazyVideo
                           src={project.videoUrl}
                           poster={project.desktopImage}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="metadata"
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                         />
-                        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 flex items-center gap-1.5 text-[10px] font-mono font-bold text-white uppercase tracking-wider">
+                        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 border border-white/15 flex items-center gap-1.5 text-[10px] font-montserrat font-bold text-white uppercase tracking-wider">
                           <Play className="w-2.5 h-2.5 fill-current text-[#0eb0a4]" />
                           <span>Live Reel</span>
                         </div>
                       </>
                     ) : (
                       <img
-                        src={rightShowcaseImg}
+                        src={optimizeCloudinaryImage(rightShowcaseImg, 1100)}
                         alt={`${project.title} full showcase`}
                         referrerPolicy="no-referrer"
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                       />
                     )}

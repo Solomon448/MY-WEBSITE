@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
       'https://res.cloudinary.com/akfcvfrw/image/upload/v1796293917/Luxury_Pink_Beauty_Website_Mockup_ph1f1w.png',
       'https://res.cloudinary.com/akfcvfrw/image/upload/v1785854043/bon_skincare_ea7fns.png',
     ],
-    videoUrl: 'https://res.cloudinary.com/akfcvfrw/video/upload/v1796294275/Jennifer_Scroll_Mockup_inntfs.mp4',
+    videoUrl: 'https://res.cloudinary.com/akfcvfrw/video/upload/v1796297187/AmoraRenae_Post_Video_ofilvg.mp4',
     metrics: [
       { label: 'Subscription Rate', value: '+210%' },
       { label: 'Mobile Sales Share', value: '78%' },
@@ -291,11 +291,11 @@ export const MARQUEE_SHOWCASE_ROW_2: MarqueeShowcaseItem[] = [
   },
   {
     id: 'mq-12',
-    title: 'Jennifer Scroll Mockup',
-    category: 'Conversion Design',
-    mediaUrl: 'https://res.cloudinary.com/akfcvfrw/video/upload/v1796294275/Jennifer_Scroll_Mockup_inntfs.mp4',
+    title: 'Amora Renae Showcase',
+    category: 'Beauty & Hair',
+    mediaUrl: 'https://res.cloudinary.com/akfcvfrw/video/upload/v1796297187/AmoraRenae_Post_Video_ofilvg.mp4',
     mediaType: 'video',
-    posterUrl: 'https://res.cloudinary.com/akfcvfrw/image/upload/v1796293917/Luxury_Pink_Beauty_Website_Mockup_ph1f1w.png',
+    posterUrl: 'https://res.cloudinary.com/akfcvfrw/image/upload/v1796293900/Amora_Renae_Luxury_Hair_Collection_1_to3yxq.png',
     projectId: 'amora-beauty-skincare',
   },
   {

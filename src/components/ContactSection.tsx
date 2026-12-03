@@ -141,12 +141,19 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
   const directWhatsAppLink = `https://wa.me/18194867523?text=${whatsappMessage}`;
 
   return (
-    <section id="booking" className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10">
+    <section id="booking" className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10 section-defer">
       {/* Anchor for contact compatibility */}
       <div id="contact" className="absolute -top-24 left-0"></div>
 
       {/* Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#034A46]/25 rounded-full blur-[180px] pointer-events-none"></div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 15%, rgba(3,74,70,0.22), transparent 62%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

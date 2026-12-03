@@ -2,6 +2,8 @@ import React from 'react';
 import { Play, ArrowUpRight } from 'lucide-react';
 import { MARQUEE_SHOWCASE_ROW_1, MARQUEE_SHOWCASE_ROW_2, PROJECTS } from '../data/portfolioData';
 import { MarqueeShowcaseItem, Project } from '../types';
+import { LazyVideo } from './LazyVideo';
+import { optimizeCloudinaryImage } from '../utils/media';
 
 interface ShowcaseMarqueeProps {
   onSelectProject: (project: Project) => void;
@@ -17,25 +19,21 @@ const ShowcaseTile: React.FC<{
       onClick={onSelect}
       data-cursor="view"
       data-cursor-text="VIEW"
-      className="group relative w-[260px] sm:w-[340px] lg:w-[400px] aspect-[16/10] rounded-2xl overflow-hidden bg-[#0e1214] border border-white/10 hover:border-[#0eb0a4]/60 shrink-0 transition-all duration-300 shadow-2xl cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0eb0a4]"
+      className="group relative w-[260px] sm:w-[340px] lg:w-[400px] aspect-[16/10] rounded-2xl overflow-hidden bg-[#0e1214] border border-white/10 hover:border-[#0eb0a4]/60 shrink-0 transition-colors duration-300 shadow-2xl cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0eb0a4]"
     >
       {item.mediaType === 'video' ? (
-        <video
+        <LazyVideo
           src={item.mediaUrl}
           poster={item.posterUrl}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
       ) : (
         <img
-          src={item.mediaUrl}
+          src={optimizeCloudinaryImage(item.mediaUrl, 720)}
           alt={item.title}
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
         />
       )}
@@ -54,7 +52,7 @@ const ShowcaseTile: React.FC<{
           </p>
         </div>
 
-        <span className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-[#034A46] group-hover:border-[#0eb0a4] transition-colors shrink-0">
+        <span className="w-8 h-8 rounded-full bg-black/75 border border-white/15 flex items-center justify-center text-white group-hover:bg-[#034A46] group-hover:border-[#0eb0a4] transition-colors shrink-0">
           {item.mediaType === 'video' ? (
             <Play className="w-3.5 h-3.5 fill-current" />
           ) : (

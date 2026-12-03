@@ -14,9 +14,16 @@ export const ValueSection: React.FC = () => {
   };
 
   return (
-    <section className="py-24 bg-[#080c0e] relative overflow-hidden text-white border-b border-white/10">
-      {/* Background Accent Lines */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#034A46]/20 rounded-full blur-[180px] pointer-events-none"></div>
+    <section className="py-24 bg-[#080c0e] relative overflow-hidden text-white border-b border-white/10 section-defer">
+      {/* Background Accent Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 45% at 50% 50%, rgba(3,74,70,0.18), transparent 70%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

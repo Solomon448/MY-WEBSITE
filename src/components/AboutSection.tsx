@@ -14,7 +14,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenAboutModal }) 
       className="py-28 sm:py-36 bg-[#050608] relative overflow-hidden text-white"
     >
       {/* Subtle Ambient Teal Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[360px] bg-[#034A46]/20 rounded-full blur-[160px] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 45% at 50% 50%, rgba(3,74,70,0.2), transparent 70%)',
+        }}
+      />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

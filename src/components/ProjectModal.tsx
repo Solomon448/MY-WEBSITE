@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, TrendingUp, Calendar, User, Play, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { Project } from '../types';
+import { optimizeCloudinaryImage, optimizeCloudinaryVideo } from '../utils/media';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -97,20 +98,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
             {project.videoUrl && activeMedia === 'video' ? (
               <video
                 key={project.videoUrl}
-                src={project.videoUrl}
-                poster={project.desktopImage}
+                src={optimizeCloudinaryVideo(project.videoUrl)}
+                poster={optimizeCloudinaryImage(project.desktopImage, 1200)}
                 controls
                 autoPlay
                 muted
                 loop
                 playsInline
+                preload="metadata"
                 className="w-full h-full object-cover"
               />
             ) : (
               <img
-                src={selectedImage}
+                src={optimizeCloudinaryImage(selectedImage, 1200)}
                 alt={project.title}
                 referrerPolicy="no-referrer"
+                decoding="async"
                 className="w-full h-full object-cover object-top"
               />
             )}
@@ -130,9 +133,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
                   }`}
                 >
                   <img
-                    src={project.desktopImage}
+                    src={optimizeCloudinaryImage(project.desktopImage, 360)}
                     alt={`${project.title} reel`}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover brightness-75"
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/35 text-white">
@@ -156,9 +161,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
                     }`}
                   >
                     <img
-                      src={imgUrl}
+                      src={optimizeCloudinaryImage(imgUrl, 360)}
                       alt={`${project.title} mockup ${idx + 1}`}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
                     <span className="absolute bottom-1 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[9px] font-mono text-white flex items-center gap-1">
