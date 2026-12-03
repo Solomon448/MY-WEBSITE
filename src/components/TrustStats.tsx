@@ -35,7 +35,7 @@ export const TrustStats: React.FC = () => {
         
         {/* Top Header Label */}
         <div className="text-center mb-8">
-          <p className="text-xs font-mono font-extrabold tracking-widest text-[#0eb0a4] uppercase">
+          <p className="text-xs font-montserrat font-extrabold tracking-widest text-[#0eb0a4] uppercase">
             PROVEN TRACK RECORD & DESIGN EXCELLENCE
           </p>
         </div>
@@ -61,12 +61,12 @@ export const TrustStats: React.FC = () => {
                 </div>
 
                 {/* 14px/16px Label */}
-                <div className="text-[14px] font-mono font-extrabold tracking-wider text-[#0eb0a4] uppercase mt-2">
+                <div className="text-[14px] font-montserrat font-extrabold tracking-wider text-[#0eb0a4] uppercase mt-2">
                   {stat.label}
                 </div>
 
-                {/* 14px/16px Subtext */}
-                <p className="text-[14px] text-slate-300 mt-2 font-montserrat leading-relaxed">
+                {/* 14px/15px Subtext */}
+                <p className="text-[14px] sm:text-[15px] text-slate-300 mt-2 font-montserrat leading-relaxed">
                   {stat.subtext}
                 </p>
               </div>

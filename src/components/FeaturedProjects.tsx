@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Sparkles, Smartphone, Monitor, CheckCircle, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { Project } from '../types';
 
@@ -16,34 +16,37 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
   });
 
   return (
-    <section id="work" className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10">
-      {/* Background Glow */}
-      <div className="absolute bottom-1/3 left-10 w-[500px] h-[500px] bg-[#034A46]/20 rounded-full blur-[160px] pointer-events-none"></div>
+    <section
+      id="work"
+      className="py-24 sm:py-32 bg-[#050608] relative text-white border-b border-white/10 overflow-x-clip"
+    >
+      {/* Subtle Ambient Teal Glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-[#034A46]/15 rounded-full blur-[180px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        {/* Section Header + Filter Segmented Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 sm:mb-20 gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-mono">
-              <Sparkles className="w-3.5 h-3.5" />
-              SELECTED WORK
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+            <p className="font-montserrat text-xs font-bold tracking-[0.2em] text-[#0eb0a4] uppercase">
+              SELECTED CASE STUDIES
+            </p>
+            <h2 className="font-montserrat text-2xl sm:text-3xl lg:text-[40px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
               Websites Built To Make An Impact.
             </h2>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {['ALL', 'SHOPIFY', 'WORDPRESS', 'ECOMMERCE'].map((tab) => (
+          {/* Interactive Category Filter Buttons (Single Straight Row) */}
+          <div className="inline-flex flex-nowrap items-center gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#0d1114] border border-white/10 self-start lg:self-auto max-w-full overflow-x-auto no-scrollbar shrink-0">
+            {['ALL', 'SHOPIFY', 'ECOMMERCE', 'WORDPRESS'].map((tab) => (
               <button
                 key={tab}
+                type="button"
                 onClick={() => setFilter(tab)}
-                className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider font-mono transition-all cursor-pointer ${
+                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[12px] sm:text-[14px] font-bold tracking-wide font-montserrat transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   filter === tab
-                    ? 'bg-[#034A46] text-white shadow-lg shadow-[#034A46]/50 border border-[#0eb0a4]'
-                    : 'bg-[#101416] text-slate-400 border border-white/10 hover:text-white hover:border-white/30'
+                    ? 'bg-[#034A46] text-white shadow-md shadow-[#034A46]/40 border border-[#0eb0a4]/60'
+                    : 'text-slate-400 hover:text-white border border-transparent'
                 }`}
               >
                 {tab}
@@ -52,109 +55,132 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
           </div>
         </div>
 
-        {/* Alternating Large Portfolio Cards */}
-        <div className="space-y-16">
+        {/* Sticky Stacked Rounded Cards (Matching Reference Video 00:05) */}
+        <div className="space-y-10 sm:space-y-14 pb-8">
           {filteredProjects.map((project, index) => {
-            const isEven = index % 2 === 0;
+            const leftTopImg = project.galleryImages?.[0] || project.desktopImage;
+            const leftBottomImg = project.galleryImages?.[1] || project.mobileImage;
+            const rightShowcaseImg = project.galleryImages?.[2] || project.desktopImage;
+            const stickyTop = 76 + Math.min(index, 4) * 14;
+
             return (
-              <div
+              <article
                 key={project.id}
                 onClick={() => onSelectProject(project)}
                 data-cursor="view"
-                data-cursor-text="CASE STUDY"
-                className="group relative rounded-3xl bg-[#0e1214] border border-white/10 p-6 sm:p-8 lg:p-10 hover:border-[#0eb0a4]/60 transition-all duration-500 hover:shadow-2xl hover:shadow-[#034A46]/20 cursor-pointer overflow-hidden"
+                data-cursor-text="OPEN"
+                style={{ top: `${stickyTop}px` }}
+                className="group lg:sticky rounded-[28px] sm:rounded-[36px] bg-[#0b0e11] border border-white/15 hover:border-[#0eb0a4]/60 p-5 sm:p-7 lg:p-8 shadow-[0_-24px_60px_rgba(0,0,0,0.85)] transition-colors duration-300 cursor-pointer"
               >
-                <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
-                  isEven ? '' : 'lg:flex-row-reverse'
-                }`}>
-                  
-                  {/* Left Project Info */}
-                  <div className={`lg:col-span-5 space-y-5 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                    
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold font-mono text-[#0eb0a4] uppercase tracking-widest">
+                {/* Top Card Header Bar (Number + Client/Project Title + Action Pill) */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-white/10">
+                  <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+                    <span className="font-bebas text-5xl sm:text-6xl font-black leading-none text-white group-hover:text-[#0eb0a4] transition-colors tabular-nums shrink-0">
+                      0{index + 1}
+                    </span>
+
+                    <div className="min-w-0 space-y-0.5">
+                      <p className="font-montserrat text-[11px] font-bold uppercase tracking-[0.16em] text-[#0eb0a4] truncate">
                         {project.category}
-                      </span>
-                      <span className="text-xs font-mono text-slate-500">0{index + 1} / 04</span>
+                      </p>
+                      <h3 className="font-montserrat text-lg sm:text-2xl font-extrabold text-white truncate">
+                        {project.title}
+                      </h3>
                     </div>
-
-                    <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-white group-hover:text-[#0eb0a4] transition-colors">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-slate-300 text-sm sm:text-base font-body leading-relaxed">
-                      {project.description}
-                    </p>
-
-                    {/* Key Metrics Pill Badges */}
-                    <div className="grid grid-cols-3 gap-3 pt-2">
-                      {project.metrics.map((metric, idx) => (
-                        <div key={idx} className="p-2.5 rounded-xl bg-[#141b1d] border border-white/10 text-center">
-                          <p className="font-mono text-xs sm:text-sm font-extrabold text-[#0eb0a4]">
-                            {metric.value}
-                          </p>
-                          <p className="text-[10px] text-slate-400 truncate mt-0.5 font-body">
-                            {metric.label}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* View Case Study CTA */}
-                    <div className="pt-4 flex items-center gap-3">
-                      <button className="group-hover:bg-[#034A46] group-hover:border-[#0eb0a4] inline-flex items-center px-6 py-3 rounded-xl bg-[#141b1d] border border-white/15 text-xs font-bold tracking-wider uppercase text-white transition-all duration-300">
-                        <span>VIEW CASE STUDY</span>
-                        <ArrowUpRight className="w-4 h-4 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                      </button>
-                    </div>
-
                   </div>
 
-                  {/* Right Dual Desktop + Mobile Mockup Representation */}
-                  <div className={`lg:col-span-7 relative ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                    
-                    <div className="relative rounded-2xl bg-[#07090b] border border-white/10 p-3 sm:p-4 overflow-hidden shadow-2xl">
-                      
-                      {/* Browser Window Bar */}
-                      <div className="flex items-center justify-between pb-2 mb-3 border-b border-white/10 px-2">
-                        <div className="flex items-center space-x-1.5">
-                          <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
-                          <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
-                          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
-                        </div>
-                        <span className="text-[10px] font-mono text-slate-500 truncate max-w-[200px]">
-                          {project.client.toLowerCase().replace(/\s+/g, '')}.com
-                        </span>
-                        <Monitor className="w-3.5 h-3.5 text-slate-500" />
-                      </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectProject(project);
+                    }}
+                    className="self-start sm:self-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-white/25 bg-white/[0.03] group-hover:bg-[#034A46] group-hover:border-[#0eb0a4] text-[14px] font-montserrat font-bold uppercase tracking-wider text-white transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>VIEW PROJECT</span>
+                    <ArrowUpRight className="w-4 h-4 ml-1.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </button>
+                </div>
 
-                      {/* Desktop Image Frame */}
-                      <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-white/10 bg-zinc-900">
-                        <img
-                          src={project.desktopImage}
-                          alt={project.title}
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                      </div>
-
-                      {/* Mobile Mockup Overlay beside Desktop */}
-                      <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-24 sm:w-36 aspect-[9/18] rounded-xl sm:rounded-2xl bg-[#07090b] border-2 border-white/20 p-1 shadow-2xl overflow-hidden hidden xs:block">
-                        <div className="relative w-full h-full rounded-lg sm:rounded-xl overflow-hidden bg-zinc-950">
-                          <img
-                            src={project.mobileImage}
-                            alt={`${project.title} mobile view`}
-                            className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700"
-                          />
-                        </div>
-                      </div>
-
+                {/* 3-Tile Bento Media Showcase (Exact Video Composition: 2 Left Stacked + 1 Large Right) */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 pt-5 sm:pt-6">
+                  
+                  {/* Left Column: 2 Stacked Mockups */}
+                  <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-3.5 sm:gap-4">
+                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#12171a] border border-white/10">
+                      <img
+                        src={leftTopImg}
+                        alt={`${project.title} desktop showcase`}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      />
                     </div>
+                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#12171a] border border-white/10">
+                      <img
+                        src={leftBottomImg}
+                        alt={`${project.title} secondary mockup`}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
+                  </div>
 
+                  {/* Right Column: Large Hero Media (Auto-playing Scroll/Promo Video or High-Res Mockup) */}
+                  <div className="md:col-span-7 relative rounded-2xl overflow-hidden bg-[#12171a] border border-white/10 aspect-[16/10] md:aspect-auto md:h-full min-h-[220px] sm:min-h-[340px]">
+                    {project.videoUrl ? (
+                      <>
+                        <video
+                          src={project.videoUrl}
+                          poster={project.desktopImage}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                        />
+                        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 flex items-center gap-1.5 text-[10px] font-mono font-bold text-white uppercase tracking-wider">
+                          <Play className="w-2.5 h-2.5 fill-current text-[#0eb0a4]" />
+                          <span>Live Reel</span>
+                        </div>
+                      </>
+                    ) : (
+                      <img
+                        src={rightShowcaseImg}
+                        alt={`${project.title} full showcase`}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                   </div>
 
                 </div>
-              </div>
+
+                {/* Bottom Unboxed Summary & Key Metrics Row */}
+                <div className="pt-5 mt-5 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <p className="font-montserrat text-[14px] sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] font-montserrat shrink-0 tabular-nums">
+                    {project.metrics.map((metric, mIdx) => (
+                      <React.Fragment key={metric.label}>
+                        <span className="text-slate-400">
+                          <strong className="text-[#0eb0a4] font-extrabold">{metric.value}</strong>{' '}
+                          {metric.label}
+                        </span>
+                        {mIdx < project.metrics.length - 1 && (
+                          <span aria-hidden="true" className="text-slate-600">·</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>

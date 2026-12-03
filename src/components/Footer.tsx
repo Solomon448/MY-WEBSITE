@@ -165,10 +165,10 @@ export const Footer: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5" />
               LET’S BUILD SOMETHING EXTRAORDINARY
             </div>
-            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+            <h3 className="font-montserrat text-xl sm:text-2xl font-extrabold text-white">
               Ready to elevate your online business revenue?
             </h3>
-            <p className="font-montserrat text-sm text-slate-300 max-w-xl">
+            <p className="font-montserrat text-[14px] sm:text-base text-slate-300 max-w-xl">
               Book a direct strategy call or message Solomon on WhatsApp to discuss your Shopify store or custom web platform.
             </p>
           </div>
@@ -178,7 +178,7 @@ export const Footer: React.FC = () => {
               href="https://calendly.com/solomonelijah05/new-meeting"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#034A46] hover:bg-[#056a64] text-white border border-[#0eb0a4] font-mono text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#034A46] hover:bg-[#056a64] text-white border border-[#0eb0a4] font-montserrat text-[14px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
               <span>BOOK A CALENDLY CALL</span>
@@ -187,7 +187,7 @@ export const Footer: React.FC = () => {
               href="https://wa.me/18194867523"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 text-[#25D366] border border-[#25D366]/40 font-mono text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 text-[#25D366] border border-[#25D366]/40 font-montserrat text-[14px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <MessageSquare className="w-4 h-4" />
               <span>WHATSAPP CHAT</span>
@@ -198,10 +198,10 @@ export const Footer: React.FC = () => {
         {/* OFFICIAL PROFILES & SOCIAL CHANNELS BAR (Inspired by user attached image) */}
         <div className="space-y-4 pt-4 border-t border-white/10">
           <div className="space-y-1">
-            <p className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#0eb0a4] flex items-center gap-2">
+            <p className="font-montserrat text-xs font-extrabold uppercase tracking-widest text-[#0eb0a4] flex items-center gap-2">
               <span>OFFICIAL PROFILES & SOCIAL CHANNELS</span>
             </p>
-            <p className="font-montserrat text-xs text-slate-400">
+            <p className="font-montserrat text-[14px] text-slate-400">
               Connect directly with Solomon Elijah (ELIJDEV) across verified platforms:
             </p>
           </div>
@@ -222,9 +222,9 @@ export const Footer: React.FC = () => {
                 </div>
 
                 {/* Name & Handle */}
-                <div className="flex items-center gap-1.5 font-montserrat text-xs font-bold text-white group-hover:text-[#0eb0a4] transition-colors">
+                <div className="flex items-center gap-1.5 font-montserrat text-[14px] font-bold text-white group-hover:text-[#0eb0a4] transition-colors">
                   <span>{profile.name}</span>
-                  <span className="text-[11px] text-slate-400 font-normal hidden sm:inline">
+                  <span className="text-[13px] text-slate-400 font-normal hidden sm:inline">
                     ({profile.handleOrLabel})
                   </span>
                 </div>
@@ -253,14 +253,14 @@ export const Footer: React.FC = () => {
                 <Logo size="lg" />
               </a>
 
-              <p className="font-montserrat text-xs text-slate-300 max-w-lg leading-relaxed">
+              <p className="font-montserrat text-[14px] sm:text-[15px] text-slate-300 max-w-lg leading-relaxed">
                 Crafting stylish, high-converting Shopify stores, WordPress platforms, and WhatsApp AI ecosystems built specifically to increase revenue, build instant customer trust, and deliver frictionless digital experiences.
               </p>
             </div>
 
             {/* Specialization Badges */}
             <div className="space-y-2">
-              <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">
+              <p className="text-[11px] font-montserrat font-bold uppercase tracking-widest text-slate-500">
                 CORE EXPERTISE
               </p>
               <div className="flex flex-wrap gap-2">
@@ -288,7 +288,7 @@ export const Footer: React.FC = () => {
           {/* Right Column: Direct Contact & Business Card */}
           <div className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-[#080d0f] border border-white/10 hover:border-[#0eb0a4]/40 transition-all shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0eb0a4] font-mono flex items-center gap-2">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0eb0a4] font-montserrat flex items-center gap-2">
                 <span>DIRECT BUSINESS INQUIRIES</span>
               </p>
               <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono font-bold">
@@ -296,18 +296,18 @@ export const Footer: React.FC = () => {
               </span>
             </div>
 
-            <div className="space-y-3 font-mono text-xs text-slate-300">
+            <div className="space-y-3 font-montserrat text-[14px] text-slate-300">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                <span className="text-slate-400 font-bold">PRIMARY EMAIL</span>
+                <span className="text-slate-400 font-bold text-xs font-mono">PRIMARY EMAIL</span>
                 <div className="flex items-center gap-2">
-                  <a href="mailto:solomonelijah332@gmail.com" className="text-[#0eb0a4] hover:underline font-bold text-xs">
+                  <a href="mailto:solomonelijah332@gmail.com" className="text-[#0eb0a4] hover:underline font-bold text-[14px]">
                     solomonelijah332@gmail.com
                   </a>
                   <button
                     onClick={handleCopyEmail}
                     type="button"
                     title="Click to copy email address"
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#034A46]/40 hover:bg-[#034A46] text-[#0eb0a4] border border-[#0eb0a4]/30 text-[10px] font-mono font-bold transition-all cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#034A46]/40 hover:bg-[#034A46] text-[#0eb0a4] border border-[#0eb0a4]/30 text-[11px] font-montserrat font-bold transition-all cursor-pointer shrink-0"
                   >
                     {copiedEmail ? (
                       <>
@@ -325,19 +325,19 @@ export const Footer: React.FC = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                <span className="text-slate-400 font-bold">WHATSAPP DIRECT</span>
+                <span className="text-slate-400 font-bold text-xs font-mono">WHATSAPP DIRECT</span>
                 <div className="flex flex-col sm:items-end gap-1">
-                  <a href="https://wa.me/18194867523" target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline font-bold text-xs">
+                  <a href="https://wa.me/18194867523" target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline font-bold text-[14px]">
                     +1 (819) 486-7523
                   </a>
-                  <a href="https://wa.me/2348154110251" target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline font-bold text-xs">
+                  <a href="https://wa.me/2348154110251" target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline font-bold text-[14px]">
                     +234 815 411 0251
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 text-[11px]">
-                <span className="text-slate-400">GLOBAL RESPONSE TIME</span>
+              <div className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 text-[14px]">
+                <span className="text-slate-400 text-xs font-mono">GLOBAL RESPONSE TIME</span>
                 <span className="text-white font-bold">Under 2 Hours</span>
               </div>
             </div>
@@ -346,7 +346,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* BOTTOM COPYRIGHT BAR & BACK TO TOP */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-slate-500 font-montserrat">
           <p>© 2026 ELIJDEV (Solomon Elijah). All rights reserved.</p>
 
           <button

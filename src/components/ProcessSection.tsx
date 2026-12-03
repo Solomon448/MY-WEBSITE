@@ -9,11 +9,11 @@ export const ProcessSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-mono">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-montserrat">
             <Sparkles className="w-3.5 h-3.5" />
             HOW I WORK
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+          <h2 className="font-montserrat text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
             A Clear Process. Better Results.
           </h2>
           <p className="section-desc font-montserrat text-[14px] sm:text-[16px]">
@@ -46,20 +46,20 @@ export const ProcessSection: React.FC = () => {
                   </div>
 
                   {/* Step Title */}
-                  <h3 className="font-display text-base sm:text-lg font-bold text-white mb-2 group-hover:text-[#0eb0a4] transition-colors">
+                  <h3 className="font-montserrat text-base sm:text-lg font-bold text-white mb-2 group-hover:text-[#0eb0a4] transition-colors">
                     {step.title}
                   </h3>
 
                   {/* Step Description */}
-                  <p className="text-slate-300 text-xs sm:text-sm font-body leading-relaxed mb-4">
+                  <p className="text-slate-300 text-[14px] sm:text-[15px] font-montserrat leading-relaxed mb-4">
                     “{step.description}”
                   </p>
 
                   {/* Details Bullet List */}
                   <ul className="space-y-2 pt-2 border-t border-white/5">
                     {step.details.map((detail, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-[11px] text-slate-400">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0eb0a4] shrink-0 mt-0.5" />
+                      <li key={idx} className="flex items-start gap-2 text-[14px] font-montserrat text-slate-400">
+                        <CheckCircle2 className="w-4 h-4 text-[#0eb0a4] shrink-0 mt-1" />
                         <span>{detail}</span>
                       </li>
                     ))}

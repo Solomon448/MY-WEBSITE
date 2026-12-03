@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Navigation } from './components/Navigation';
 import { HeroSection } from './components/HeroSection';
+import { ShowcaseMarquee } from './components/ShowcaseMarquee';
 import { TrustStats } from './components/TrustStats';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -45,7 +46,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07090b] text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-[#034A46] selection:text-white">
+    <div className="min-h-screen bg-[#07090b] text-slate-100 font-montserrat text-base antialiased overflow-x-clip selection:bg-[#034A46] selection:text-white">
       <SeoHead
         selectedProject={selectedProject}
         selectedService={selectedService}
@@ -68,8 +69,8 @@ export default function App() {
           onViewWork={handleScrollToWork}
         />
 
-        {/* Section 2 — Trust / Quick Stats */}
-        <TrustStats />
+        {/* Section 2 — Dual Counter-Scrolling Showcase Marquee */}
+        <ShowcaseMarquee onSelectProject={(p) => setSelectedProject(p)} />
 
         {/* Section 3 — About Section */}
         <AboutSection onOpenAboutModal={() => setAboutModalOpen(true)} />
@@ -77,10 +78,13 @@ export default function App() {
         {/* Section 4 — Services */}
         <ServicesSection onSelectService={(s) => setSelectedService(s)} />
 
-        {/* Section 5 — Featured Projects */}
+        {/* Section 5 — Featured Projects (Sticky Stacked Cards) */}
         <FeaturedProjects onSelectProject={(p) => setSelectedProject(p)} />
 
-        {/* Section 6 — Results / Value Section */}
+        {/* Section 6 — Trust & Proven Metrics */}
+        <TrustStats />
+
+        {/* Section 7 — Results / Value Section */}
         <ValueSection />
 
         {/* Section 7 — Transparent Pricing Plans (with 3D Cursor Movement) */}

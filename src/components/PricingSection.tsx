@@ -167,12 +167,12 @@ const TiltCard: React.FC<{
           </div>
 
           {/* Plan Name */}
-          <h3 className="font-display text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2 min-h-[44px] flex items-center">
+          <h3 className="font-montserrat text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2 min-h-[44px] flex items-center">
             {plan.name}
           </h3>
 
           {/* Description */}
-          <p className="font-montserrat text-xs text-slate-400 leading-relaxed min-h-[48px]">
+          <p className="font-montserrat text-[14px] text-slate-400 leading-relaxed min-h-[64px]">
             {plan.tagline}
           </p>
 
@@ -186,22 +186,22 @@ const TiltCard: React.FC<{
                 {isMonthly ? 'Retainer' : 'Fixed Rate'}
               </span>
             </div>
-            <p className="font-montserrat text-[11px] text-slate-400 mt-1">
+            <p className="font-montserrat text-[14px] text-slate-400 mt-1">
               {isMonthly ? 'Billed monthly • Cancel anytime' : 'One-time payment • Milestone billing'}
             </p>
           </div>
 
           {/* Features List */}
           <div className="space-y-3 mb-6">
-            <p className="font-mono text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">
+            <p className="font-montserrat text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">
               WHAT’S INCLUDED:
             </p>
             {plan.features.map((feature, idx) => (
               <div key={idx} className="flex items-start gap-2.5">
-                <div className="w-4 h-4 rounded-full bg-[#034A46]/60 border border-[#0eb0a4] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-4 h-4 rounded-full bg-[#034A46]/60 border border-[#0eb0a4] flex items-center justify-center shrink-0 mt-1">
                   <Check className="w-2.5 h-2.5 text-[#0eb0a4]" />
                 </div>
-                <span className="font-montserrat text-xs text-slate-300 leading-snug">
+                <span className="font-montserrat text-[14px] text-slate-300 leading-snug">
                   {feature}
                 </span>
               </div>
@@ -212,7 +212,7 @@ const TiltCard: React.FC<{
         {/* CTA Button */}
         <button
           onClick={() => onSelectPlan(plan.serviceKey, plan.name)}
-          className={`w-full py-3.5 px-4 rounded-xl font-mono font-bold text-xs tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-md ${
+          className={`w-full py-3.5 px-4 rounded-xl font-montserrat font-bold text-[14px] tracking-wide uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-md ${
             plan.popular
               ? 'bg-[#0eb0a4] text-[#07090b] hover:bg-white font-black shadow-[0_0_20px_rgba(14,176,164,0.4)]'
               : 'bg-[#141b1d] border border-white/15 text-white hover:bg-[#034A46] hover:border-[#0eb0a4]'
@@ -241,16 +241,16 @@ export const PricingSection: React.FC<{
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-mono">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-montserrat">
             <Zap className="w-3.5 h-3.5" />
             TRANSPARENT PRICING
           </div>
 
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+          <h2 className="font-montserrat text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
             Simple, Transparent Investment Plans.
           </h2>
 
-          <p className="font-montserrat text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="font-montserrat text-[14px] sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
             Choose a fixed project rate or flexible monthly retainer. Every plan includes complete source code, mobile optimization, conversion strategy, and dedicated support.
           </p>
 
@@ -299,10 +299,10 @@ export const PricingSection: React.FC<{
               <Shield className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="font-display font-bold text-white text-base">
+              <h4 className="font-montserrat font-bold text-white text-base">
                 100% Satisfaction & On-Time Guarantee
               </h4>
-              <p className="font-montserrat text-xs sm:text-sm text-slate-400 mt-0.5">
+              <p className="font-montserrat text-[14px] sm:text-base text-slate-400 mt-0.5">
                 Clear milestones, weekly progress demos, and fixed quotes with zero surprise charges.
               </p>
             </div>
@@ -312,7 +312,7 @@ export const PricingSection: React.FC<{
             href="https://wa.me/18194867523?text=Hello%20Solomon,%20I'm%20interested%20in%20a%20custom%20quote%20for%20my%20website."
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-xl bg-[#141b1d] border border-white/15 text-xs font-mono font-bold text-slate-200 hover:text-white hover:border-[#0eb0a4] transition-all whitespace-nowrap cursor-pointer shrink-0"
+            className="px-6 py-3 rounded-xl bg-[#141b1d] border border-white/15 text-[14px] font-montserrat font-bold text-slate-200 hover:text-white hover:border-[#0eb0a4] transition-all whitespace-nowrap cursor-pointer shrink-0"
           >
             NEED A CUSTOM ENTERPRISE QUOTE?
           </a>

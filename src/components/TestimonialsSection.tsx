@@ -25,11 +25,11 @@ export const TestimonialsSection: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-mono">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-montserrat">
               <Sparkles className="w-3.5 h-3.5" />
               CLIENT FEEDBACK
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+            <h2 className="font-montserrat text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
               Trusted By Businesses That Want To Grow.
             </h2>
           </div>
@@ -73,10 +73,10 @@ export const TestimonialsSection: React.FC = () => {
               </div>
 
               <div>
-                <h3 className="font-display text-xl font-bold text-white">
+                <h3 className="font-montserrat text-xl font-bold text-white">
                   {current.clientName}
                 </h3>
-                <p className="text-xs font-semibold text-slate-400">
+                <p className="text-[14px] font-montserrat font-semibold text-slate-400">
                   {current.clientRole} • <span className="text-[#0eb0a4]">{current.company}</span>
                 </p>
               </div>
@@ -96,7 +96,7 @@ export const TestimonialsSection: React.FC = () => {
 
             {/* Right Client Feedback Quote */}
             <div className="lg:col-span-8 space-y-6">
-              <p className="text-lg sm:text-2xl font-body leading-relaxed text-slate-100 italic">
+              <p className="text-base sm:text-xl font-montserrat leading-relaxed text-slate-100 italic">
                 “{current.quote}”
               </p>
 

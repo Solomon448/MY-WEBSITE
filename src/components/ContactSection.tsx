@@ -152,18 +152,18 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-mono">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-montserrat">
             <Sparkles className="w-3.5 h-3.5" />
             DIRECT ONLINE BOOKING
           </div>
 
           {/* Heading */}
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+          <h2 className="font-montserrat text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
             Book Your Service Directly On The Website.
           </h2>
 
-          {/* Description Montserrat 14px */}
-          <p className="section-desc font-montserrat text-[14px]">
+          {/* Description Montserrat 14px / 16px */}
+          <p className="section-desc font-montserrat text-[14px] sm:text-base">
             No back-and-forth emails. Select your desired service, pick a date and time slot that fits your schedule, and lock in your direct consultation or project launch session with Solomon Elijah.
           </p>
         </div>
@@ -173,7 +173,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
           {/* Left Summary & Info Column */}
           <div className="lg:col-span-5 space-y-6">
             <div className="p-8 rounded-3xl bg-[#0e1214] border border-white/10 space-y-6 shadow-xl">
-              <h3 className="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <h3 className="font-montserrat text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                 <Shield className="w-6 h-6 text-[#0eb0a4]" />
                 Why Book Directly?
               </h3>
@@ -212,13 +212,13 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
 
               {/* Direct Email / WhatsApp Box */}
               <div className="pt-6 border-t border-white/10 space-y-3">
-                <p className="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest">
+                <p className="font-montserrat text-xs font-bold text-slate-400 uppercase tracking-widest">
                   DIRECT ENQUIRIES & WHATSAPP
                 </p>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-[#080d0f] border border-white/10">
                   <a
                     href="mailto:solomonelijah332@gmail.com"
-                    className="flex items-center gap-2 font-mono text-xs sm:text-sm font-bold text-[#0eb0a4] hover:underline"
+                    className="flex items-center gap-2 font-montserrat text-[14px] sm:text-[15px] font-bold text-[#0eb0a4] hover:underline"
                   >
                     <Mail className="w-4 h-4 shrink-0 text-[#0eb0a4]" />
                     <span className="truncate">solomonelijah332@gmail.com</span>
@@ -227,7 +227,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                     onClick={handleCopyEmail}
                     type="button"
                     title="Click to copy email address"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#034A46]/50 hover:bg-[#034A46] text-[#0eb0a4] border border-[#0eb0a4]/40 text-xs font-mono font-bold transition-all cursor-pointer shadow-sm shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#034A46]/50 hover:bg-[#034A46] text-[#0eb0a4] border border-[#0eb0a4]/40 text-xs font-montserrat font-bold transition-all cursor-pointer shadow-sm shrink-0"
                   >
                     {copiedEmail ? (
                       <>
@@ -247,7 +247,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                     href="https://wa.me/18194867523"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 font-mono text-sm font-bold text-[#25D366] hover:underline"
+                    className="flex items-center gap-2.5 font-montserrat text-[14px] sm:text-[15px] font-bold text-[#25D366] hover:underline"
                   >
                     <MessageSquare className="w-4 h-4 shrink-0" />
                     <span>+1 (819) 486-7523 (WhatsApp Direct)</span>
@@ -256,7 +256,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                     href="https://wa.me/2348154110251"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 font-mono text-sm font-bold text-[#25D366] hover:underline"
+                    className="flex items-center gap-2.5 font-montserrat text-[14px] sm:text-[15px] font-bold text-[#25D366] hover:underline"
                   >
                     <PhoneCall className="w-4 h-4 shrink-0" />
                     <span>+234 815 411 0251 (WhatsApp / Phone)</span>
@@ -278,10 +278,10 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                   </div>
 
                   <div>
-                    <span className="font-mono text-xs font-bold text-[#0eb0a4] uppercase tracking-widest">
+                    <span className="font-montserrat text-xs font-bold text-[#0eb0a4] uppercase tracking-widest">
                       BOOKING RESERVED SUCCESSFULLY
                     </span>
-                    <h3 className="font-display text-3xl font-extrabold text-white mt-1">
+                    <h3 className="font-montserrat text-3xl font-extrabold text-white mt-1">
                       Ref #{bookingId}
                     </h3>
                   </div>
@@ -306,7 +306,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                     </div>
                   </div>
 
-                  <p className="font-montserrat text-[14px] text-slate-300">
+                  <p className="font-montserrat text-[14px] sm:text-base text-slate-300">
                     Your appointment has been logged! Click below to send your ticket directly to Solomon on WhatsApp for instant confirmation.
                   </p>
 
@@ -315,7 +315,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                       href={directWhatsAppLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-black font-extrabold text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
+                      className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-black font-extrabold text-[14px] font-montserrat uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
                     >
                       <PhoneCall className="w-4 h-4" />
                       <span>CONFIRM VIA WHATSAPP NOW</span>
@@ -342,7 +342,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                   
                   {/* Step 1: Select Service Option */}
                   <div className="space-y-3">
-                    <label className="font-mono text-xs font-extrabold text-[#0eb0a4] uppercase tracking-wider block">
+                    <label className="font-montserrat text-xs font-extrabold text-[#0eb0a4] uppercase tracking-wider block">
                       STEP 1: CHOOSE SERVICE OPTION
                     </label>
 
@@ -359,7 +359,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-display font-bold text-sm text-white">
+                              <span className="font-montserrat font-bold text-sm text-white">
                                 {s.name}
                               </span>
                               {s.tag && (
@@ -368,7 +368,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                                 </span>
                               )}
                             </div>
-                            <p className="font-montserrat text-[12px] text-slate-400 mt-0.5">
+                            <p className="font-montserrat text-[14px] text-slate-400 mt-0.5">
                               Est. Turnaround: {s.turnaround}
                             </p>
                           </div>
@@ -385,7 +385,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
 
                   {/* Step 2: Choose Preferred Date & Time Slot */}
                   <div className="space-y-3">
-                    <label className="font-mono text-xs font-extrabold text-[#0eb0a4] uppercase tracking-wider block">
+                    <label className="font-montserrat text-xs font-extrabold text-[#0eb0a4] uppercase tracking-wider block">
                       STEP 2: SELECT PREFERRED DATE & TIME SLOT
                     </label>
 
@@ -405,7 +405,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
                           <span className="font-mono text-[10px] font-bold block uppercase">
                             {d.dayName}
                           </span>
-                          <span className="font-display font-extrabold text-xs text-white">
+                          <span className="font-montserrat font-extrabold text-xs text-white">
                             {d.monthDay}
                           </span>
                         </button>
@@ -434,7 +434,7 @@ export const ContactSection: React.FC<DirectBookingSectionProps> = ({ preselecte
 
                   {/* Step 3: Client Information */}
                   <div className="space-y-4">
-                    <label className="font-mono text-xs font-extrabold text-[#0eb0a4] uppercase tracking-wider block">
+                    <label className="font-montserrat text-xs font-extrabold text-[#0eb0a4] uppercase tracking-wider block">
                       STEP 3: YOUR DETAILS
                     </label>
 

@@ -6,6 +6,8 @@ export interface Project {
   description: string;
   desktopImage: string;
   mobileImage: string;
+  galleryImages?: string[];
+  videoUrl?: string;
   metrics: { label: string; value: string }[];
   client: string;
   year: string;
@@ -13,6 +15,16 @@ export interface Project {
   fullStory: string;
   keyFeatures: string[];
   toolsUsed: string[];
+}
+
+export interface MarqueeShowcaseItem {
+  id: string;
+  title: string;
+  category: string;
+  mediaUrl: string;
+  mediaType: 'image' | 'video';
+  posterUrl?: string;
+  projectId: string;
 }
 
 export interface Service {

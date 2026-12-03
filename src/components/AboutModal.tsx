@@ -29,18 +29,18 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, onStart
             <img src={HERO_IMAGE} alt="Solomon Elijah" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
           </div>
           <div>
-            <span className="text-xs font-bold font-mono text-[#0eb0a4] uppercase tracking-widest">
+            <span className="text-xs font-bold font-montserrat text-[#0eb0a4] uppercase tracking-widest">
               MEET THE DESIGNER
             </span>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+            <h2 className="font-montserrat text-xl sm:text-2xl font-extrabold text-white">
               Solomon Elijah
             </h2>
-            <p className="text-xs text-slate-400 font-mono">Web Designer & Shopify Specialist</p>
+            <p className="text-[14px] text-slate-400 font-montserrat">Web Designer & Shopify Specialist</p>
           </div>
         </div>
 
         {/* Full Story */}
-        <div className="space-y-4 text-slate-300 text-sm font-body leading-relaxed p-5 rounded-2xl bg-[#07090b] border border-white/10">
+        <div className="space-y-4 text-slate-300 text-[14px] sm:text-base font-montserrat leading-relaxed p-5 rounded-2xl bg-[#07090b] border border-white/10">
           <p>
             Hello! I’m Solomon Elijah. Over the past 5+ years, I’ve dedicated my career to mastering conversion-focused web design for Shopify, WordPress, and ecommerce brands worldwide.
           </p>
@@ -54,20 +54,20 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, onStart
 
         {/* Core Values */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
-          <div className="p-4 rounded-xl bg-[#141b1d] border border-white/5 space-y-1">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0eb0a4] font-mono">
+          <div className="p-4 rounded-xl bg-[#141b1d] border border-white/5 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0eb0a4] font-montserrat tracking-wider">
               <Zap className="w-4 h-4" /> PERFORMANCE FIRST
             </div>
-            <p className="text-xs text-slate-300">
+            <p className="text-[14px] font-montserrat text-slate-300 leading-relaxed">
               Clean, lightweight code ensuring PageSpeed scores of 90+ on desktop and mobile.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#141b1d] border border-white/5 space-y-1">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0eb0a4] font-mono">
+          <div className="p-4 rounded-xl bg-[#141b1d] border border-white/5 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0eb0a4] font-montserrat tracking-wider">
               <Award className="w-4 h-4" /> CONVERSION STRATEGY
             </div>
-            <p className="text-xs text-slate-300">
+            <p className="text-[14px] font-montserrat text-slate-300 leading-relaxed">
               Strategic CTA placements, sticky buy bars, and trust badges that maximize sales.
             </p>
           </div>

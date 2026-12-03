@@ -22,10 +22,10 @@ export const ValueSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <p className="text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-mono">
+          <p className="text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-montserrat">
             STRATEGIC IMPACT
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+          <h2 className="font-montserrat text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
             Your Website Should Work For Your Business.
           </h2>
           <p className="text-slate-300 text-[14px] sm:text-[16px] font-montserrat leading-relaxed">
@@ -50,11 +50,11 @@ export const ValueSection: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="font-display text-lg font-bold text-white mb-2 group-hover:text-[#0eb0a4] transition-colors">
+                <h3 className="font-montserrat text-lg font-bold text-white mb-2 group-hover:text-[#0eb0a4] transition-colors">
                   {item.title}
                 </h3>
 
-                <p className="text-slate-400 text-xs sm:text-sm font-body leading-relaxed">
+                <p className="text-slate-300 text-[14px] sm:text-[15px] font-montserrat leading-relaxed">
                   {item.description}
                 </p>
               </div>

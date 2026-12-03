@@ -25,28 +25,28 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
 
         {/* Modal Header */}
         <div className="space-y-2 pr-12">
-          <span className="font-mono text-xs font-bold text-[#0eb0a4] uppercase tracking-widest">
+          <span className="font-montserrat text-xs font-bold text-[#0eb0a4] uppercase tracking-widest">
             SERVICE {service.number}
           </span>
-          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+          <h2 className="font-montserrat text-xl sm:text-2xl font-extrabold text-white">
             {service.title}
           </h2>
         </div>
 
         {/* Full Description */}
-        <p className="text-slate-300 text-sm font-body leading-relaxed my-6 p-4 rounded-2xl bg-[#07090b] border border-white/10">
+        <p className="text-slate-300 text-[14px] sm:text-base font-montserrat leading-relaxed my-6 p-4 rounded-2xl bg-[#07090b] border border-white/10">
           {service.fullDescription}
         </p>
 
         {/* Key Benefits */}
         <div className="space-y-3 my-6">
-          <h3 className="font-display text-base font-bold uppercase tracking-wider font-mono text-[#0eb0a4]">
+          <h3 className="font-montserrat text-base font-bold uppercase tracking-wider text-[#0eb0a4]">
             WHY CHOOSE THIS SERVICE
           </h3>
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             {service.benefits.map((benefit, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                <CheckCircle2 className="w-4 h-4 text-[#0eb0a4] shrink-0 mt-0.5" />
+              <div key={idx} className="flex items-start gap-2.5 text-[14px] sm:text-[15px] font-montserrat text-slate-300">
+                <CheckCircle2 className="w-4 h-4 text-[#0eb0a4] shrink-0 mt-1" />
                 <span>{benefit}</span>
               </div>
             ))}
@@ -55,13 +55,13 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
 
         {/* Deliverables List */}
         <div className="space-y-3 my-6">
-          <h3 className="font-display text-base font-bold uppercase tracking-wider font-mono text-[#0eb0a4]">
+          <h3 className="font-montserrat text-base font-bold uppercase tracking-wider text-[#0eb0a4]">
             WHAT’S INCLUDED / DELIVERABLES
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {service.deliverables.map((item, idx) => (
-              <div key={idx} className="p-3 rounded-xl bg-[#141b1d] border border-white/5 text-xs text-slate-200 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0eb0a4]"></span>
+              <div key={idx} className="p-3 rounded-xl bg-[#141b1d] border border-white/5 text-[14px] font-montserrat text-slate-200 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0eb0a4] shrink-0"></span>
                 <span>{item}</span>
               </div>
             ))}

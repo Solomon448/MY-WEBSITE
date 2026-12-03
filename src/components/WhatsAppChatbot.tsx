@@ -277,7 +277,7 @@ export const WhatsAppChatbot: React.FC<{
             <p className="font-mono text-[10px] text-[#0eb0a4] font-extrabold uppercase leading-none flex items-center gap-1">
               <span>CHAT & HIRE HUB</span>
             </p>
-            <p className="font-display text-xs font-bold text-white leading-tight">
+            <p className="font-montserrat text-xs font-bold text-white leading-tight">
               Upwork • WhatsApp • AI
             </p>
           </div>
@@ -286,7 +286,7 @@ export const WhatsAppChatbot: React.FC<{
 
       {/* Floating Chat & Platforms Modal Window */}
       {isOpen && (
-        <div className="fixed bottom-4 sm:bottom-6 right-2 sm:right-6 z-50 w-[96vw] sm:w-[440px] h-[580px] max-h-[88vh] rounded-3xl bg-[#0b1012] border border-[#0eb0a4]/40 shadow-[0_25px_60px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden animate-fade-in font-body">
+        <div className="fixed bottom-4 sm:bottom-6 right-2 sm:right-6 z-50 w-[96vw] sm:w-[440px] h-[580px] max-h-[88vh] rounded-3xl bg-[#0b1012] border border-[#0eb0a4]/40 shadow-[0_25px_60px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden animate-fade-in font-montserrat">
           
           {/* Header */}
           <div className="p-3.5 sm:p-4 bg-[#0e1618] border-b border-white/10 flex flex-col gap-2.5">
@@ -426,7 +426,7 @@ export const WhatsAppChatbot: React.FC<{
                     className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-2xl p-3 text-[13px] font-montserrat leading-relaxed shadow-sm ${
+                      className={`max-w-[85%] rounded-2xl p-3 text-[14px] font-montserrat leading-relaxed shadow-sm ${
                         msg.sender === 'user'
                           ? 'bg-[#034A46] text-white rounded-br-none border border-[#0eb0a4]/50'
                           : 'bg-[#121a1d] text-slate-200 rounded-bl-none border border-white/10'
@@ -501,7 +501,7 @@ export const WhatsAppChatbot: React.FC<{
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ask AI or type a message..."
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#080c0e] border border-white/15 text-white text-xs font-montserrat focus:outline-none focus:border-[#0eb0a4]"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#080c0e] border border-white/15 text-white text-[14px] font-montserrat focus:outline-none focus:border-[#0eb0a4]"
                   />
                   <button
                     type="submit"
@@ -516,7 +516,7 @@ export const WhatsAppChatbot: React.FC<{
                     href="https://www.upwork.com/freelancers/~014303d553abe99f4d"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2 px-3 rounded-xl bg-[#14a800] hover:bg-[#118f00] text-white font-extrabold text-[11px] font-mono uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-md"
+                    className="py-2 px-3 rounded-xl bg-[#14a800] hover:bg-[#118f00] text-white font-extrabold text-[13px] font-montserrat uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-md"
                   >
                     <Briefcase className="w-3.5 h-3.5" />
                     <span>HIRE ON UPWORK</span>
@@ -526,7 +526,7 @@ export const WhatsAppChatbot: React.FC<{
                     href={directWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2 px-3 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-black font-extrabold text-[11px] font-mono uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-md"
+                    className="py-2 px-3 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-black font-extrabold text-[13px] font-montserrat uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-md"
                   >
                     <PhoneCall className="w-3.5 h-3.5" />
                     <span>WHATSAPP CHAT</span>
@@ -539,11 +539,11 @@ export const WhatsAppChatbot: React.FC<{
           {/* TAB 2: WORKING PLATFORMS SHOWCASE */}
           {activeTab === 'platforms' && (
             <div className="flex-1 p-3.5 overflow-y-auto bg-[#080c0e] space-y-3">
-              <div className="p-3 rounded-2xl bg-[#034A46]/20 border border-[#0eb0a4]/30 text-xs space-y-1">
-                <p className="font-mono font-bold text-[#0eb0a4] uppercase flex items-center gap-1">
+              <div className="p-3 rounded-2xl bg-[#034A46]/20 border border-[#0eb0a4]/30 text-[14px] space-y-1">
+                <p className="font-montserrat text-xs font-bold text-[#0eb0a4] uppercase flex items-center gap-1">
                   <Globe className="w-3.5 h-3.5" /> VERIFIED WORKING PLATFORMS
                 </p>
-                <p className="font-montserrat text-slate-300 text-[11px] leading-relaxed">
+                <p className="font-montserrat text-slate-300 text-[14px] leading-relaxed">
                   Hire Solomon on your preferred marketplace or platform with 100% verified contracts and escrows:
                 </p>
               </div>
@@ -559,13 +559,13 @@ export const WhatsAppChatbot: React.FC<{
                         {platform.icon}
                       </div>
                       <div>
-                        <h5 className="font-display text-sm font-bold text-white flex items-center gap-2">
+                        <h5 className="font-montserrat text-sm font-bold text-white flex items-center gap-2">
                           {platform.name}
                           <span className={`text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-black/40 ${platform.textColor}`}>
                             {platform.badge}
                           </span>
                         </h5>
-                        <p className="font-mono text-[10px] text-slate-400">
+                        <p className="font-montserrat text-[12px] text-slate-400">
                           {platform.role}
                         </p>
                       </div>
@@ -582,17 +582,17 @@ export const WhatsAppChatbot: React.FC<{
                     </a>
                   </div>
 
-                  <p className="font-montserrat text-[12px] text-slate-300 leading-relaxed">
+                  <p className="font-montserrat text-[14px] text-slate-300 leading-relaxed">
                     {platform.description}
                   </p>
 
-                  <div className="pt-1 flex items-center justify-between text-[10px] font-mono text-slate-400 border-t border-white/5">
+                  <div className="pt-1 flex items-center justify-between text-xs font-montserrat text-slate-400 border-t border-white/5">
                     <span>{platform.stats}</span>
                     <a
                       href={platform.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`font-bold hover:underline ${platform.textColor}`}
+                      className={`text-[14px] font-bold hover:underline ${platform.textColor}`}
                     >
                       Open Profile →
                     </a>
@@ -615,7 +615,7 @@ export const WhatsAppChatbot: React.FC<{
                     value={faqSearch}
                     onChange={(e) => setFaqSearch(e.target.value)}
                     placeholder="Search FAQs (pricing, Shopify, timeline...)"
-                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#080c0e] border border-white/15 text-white text-xs font-montserrat focus:outline-none focus:border-[#0eb0a4]"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#080c0e] border border-white/15 text-white text-[14px] font-montserrat focus:outline-none focus:border-[#0eb0a4]"
                   />
                 </div>
 
@@ -640,7 +640,7 @@ export const WhatsAppChatbot: React.FC<{
               {/* FAQ Accordion List */}
               <div className="flex-1 p-3 overflow-y-auto space-y-2">
                 {filteredFaqs.length === 0 ? (
-                  <div className="text-center py-8 text-slate-400 text-xs font-montserrat">
+                  <div className="text-center py-8 text-slate-400 text-[14px] font-montserrat">
                     No FAQs matching "{faqSearch}". Try typing in Live Chat!
                   </div>
                 ) : (
@@ -659,7 +659,7 @@ export const WhatsAppChatbot: React.FC<{
                             <div className="p-1.5 rounded-lg bg-[#034A46]/30 shrink-0">
                               {faq.icon}
                             </div>
-                            <span className="font-display text-xs font-bold text-white leading-snug">
+                            <span className="font-montserrat text-[14px] font-bold text-white leading-snug">
                               {faq.question}
                             </span>
                           </div>
@@ -672,7 +672,7 @@ export const WhatsAppChatbot: React.FC<{
 
                         {isExpanded && (
                           <div className="px-3 pb-3 pt-1 border-t border-white/5 bg-[#080c0e]/50">
-                            <p className="font-montserrat text-xs text-slate-300 leading-relaxed">
+                            <p className="font-montserrat text-[14px] text-slate-300 leading-relaxed">
                               {faq.answer}
                             </p>
                             <div className="mt-2.5 flex items-center justify-between">
@@ -681,7 +681,7 @@ export const WhatsAppChatbot: React.FC<{
                                   setActiveTab('chat');
                                   handleSendMessage(`Question about: ${faq.question}`);
                                 }}
-                                className="text-[10px] font-mono font-bold text-[#0eb0a4] hover:underline flex items-center gap-1 cursor-pointer"
+                                className="text-[13px] font-montserrat font-bold text-[#0eb0a4] hover:underline flex items-center gap-1 cursor-pointer"
                               >
                                 💬 Ask more in Chat
                               </button>
@@ -690,7 +690,7 @@ export const WhatsAppChatbot: React.FC<{
                                 href={directWhatsAppUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[10px] font-mono font-bold text-[#25D366] hover:underline flex items-center gap-1"
+                                className="text-[14px] font-montserrat font-bold text-[#25D366] hover:underline flex items-center gap-1"
                               >
                                 WhatsApp →
                               </a>
