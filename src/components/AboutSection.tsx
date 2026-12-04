@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { GlassIcon } from './GlassIcon';
 
 interface AboutSectionProps {
   onOpenAboutModal: () => void;
@@ -11,7 +12,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenAboutModal }) 
   return (
     <section
       id="about"
-      className="py-28 sm:py-36 bg-[#050608] relative overflow-hidden text-white"
+      className="py-24 sm:py-36 bg-[#050608] relative overflow-hidden text-white"
     >
       {/* Subtle Ambient Teal Glow */}
       <div
@@ -25,70 +26,55 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenAboutModal }) 
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Top-Left Floating Architectural Crescent Accent */}
-        <div
-          aria-hidden="true"
-          className="hidden md:flex absolute -top-6 left-2 lg:-left-10 w-20 h-20 rounded-2xl bg-[#0b1113]/90 border border-[#0eb0a4]/30 shadow-[0_18px_40px_rgba(3,74,70,0.35)] items-center justify-center animate-float pointer-events-none"
-        >
-          <svg viewBox="0 0 64 64" className="w-11 h-11">
-            <defs>
-              <linearGradient id="tealGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="50%" stopColor="#0eb0a4" />
-                <stop offset="100%" stopColor="#034A46" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M42 12C26.5 12 14 24.5 14 40C14 46.8 16.4 53 20.4 57.8C12.8 53.2 7.8 44.8 7.8 35.2C7.8 20.6 19.6 8.8 34.2 8.8C37 8.8 39.6 9.2 42 10V12Z"
-              fill="url(#tealGrad1)"
+        {/* Top Interactive Raymarched Glass Sculptures (Row on Mobile, Corner Anchors on Desktop) */}
+        <div className="flex items-center justify-center gap-6 mb-4 md:mb-0 md:block">
+          {/* Top-Left: Sculpted Glass Torus */}
+          <div className="md:absolute md:-top-10 md:left-0 lg:-left-12 animate-float z-20">
+            <GlassIcon
+              shape="torus"
+              size={112}
+              tint={[0.055, 0.69, 0.64]}
+              autoRotateSpeed={0.55}
+              ariaLabel="Interactive 3D glass torus — drag to orbit"
             />
-            <circle cx="44" cy="24" r="5" fill="#0eb0a4" opacity="0.7" />
-          </svg>
-        </div>
+          </div>
 
-        {/* Top-Right Floating Isometric Block Accent */}
-        <div
-          aria-hidden="true"
-          className="hidden md:flex absolute -top-4 right-2 lg:-right-10 w-20 h-20 rounded-2xl bg-[#0b1113]/90 border border-white/15 shadow-[0_18px_40px_rgba(0,0,0,0.6)] items-center justify-center animate-float-delayed pointer-events-none"
-        >
-          <svg viewBox="0 0 64 64" className="w-11 h-11">
-            <polygon points="32,8 54,20 32,32 10,20" fill="#0eb0a4" fillOpacity="0.85" />
-            <polygon points="10,20 32,32 32,56 10,44" fill="#034A46" />
-            <polygon points="54,20 32,32 32,56 54,44" fill="#132224" stroke="#0eb0a4" strokeOpacity="0.5" strokeWidth="1.5" />
-          </svg>
-        </div>
-
-        {/* Bottom-Left Floating Creative Badge Accent */}
-        <div
-          aria-hidden="true"
-          className="hidden md:flex absolute -bottom-8 left-6 lg:-left-6 w-20 h-20 rounded-2xl bg-[#0b1113]/90 border border-white/15 shadow-[0_18px_40px_rgba(0,0,0,0.6)] items-center justify-center animate-float-delayed pointer-events-none"
-        >
-          <svg viewBox="0 0 64 64" className="w-11 h-11" fill="none">
-            <circle cx="32" cy="32" r="22" stroke="#0eb0a4" strokeWidth="2.5" />
-            <circle cx="24" cy="26" r="2.5" fill="#ffffff" />
-            <circle cx="40" cy="26" r="2.5" fill="#ffffff" />
-            <path d="M22 37C24.5 42 39.5 42 42 37" stroke="#0eb0a4" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-        </div>
-
-        {/* Bottom-Right Floating Precision Cursor Accent */}
-        <div
-          aria-hidden="true"
-          className="hidden md:flex absolute -bottom-6 right-6 lg:-right-6 w-20 h-20 rounded-2xl bg-[#0b1113]/90 border border-[#0eb0a4]/30 shadow-[0_18px_40px_rgba(3,74,70,0.35)] items-center justify-center animate-float pointer-events-none"
-        >
-          <svg viewBox="0 0 64 64" className="w-10 h-10" fill="none">
-            <path
-              d="M16 12L50 28L34 34L28 50L16 12Z"
-              fill="url(#tealGrad1)"
-              stroke="#ffffff"
-              strokeWidth="2"
-              strokeLinejoin="round"
+          {/* Top-Right: Chamfered Glass Cube */}
+          <div className="md:absolute md:-top-8 md:right-0 lg:-right-12 animate-float-delayed z-20">
+            <GlassIcon
+              shape="cube"
+              size={112}
+              tint={[0.08, 0.72, 0.68]}
+              autoRotateSpeed={-0.48}
+              ariaLabel="Interactive 3D glass cube — drag to orbit"
             />
-          </svg>
+          </div>
+        </div>
+
+        {/* Bottom-Left: Crystal Orb Glass Sculpture */}
+        <div className="hidden md:block absolute -bottom-10 left-4 lg:-left-8 animate-float-delayed z-20">
+          <GlassIcon
+            shape="sphere"
+            size={108}
+            tint={[0.04, 0.62, 0.58]}
+            autoRotateSpeed={0.42}
+            ariaLabel="Interactive 3D glass orb — drag to orbit"
+          />
+        </div>
+
+        {/* Bottom-Right: Faceted Glass Gem / X Sculpture */}
+        <div className="hidden md:block absolute -bottom-8 right-4 lg:-right-8 animate-float z-20">
+          <GlassIcon
+            shape="gem"
+            size={114}
+            tint={[0.07, 0.75, 0.7]}
+            autoRotateSpeed={-0.52}
+            ariaLabel="Interactive 3D glass gem — drag to orbit"
+          />
         </div>
 
         {/* Centered Video-Style About Composition */}
-        <div className="text-center space-y-8 py-4">
+        <div className="text-center space-y-8 py-4 relative z-10">
           <h2 className="font-bebas text-[clamp(3.5rem,11vw,8rem)] font-black tracking-tight uppercase leading-[0.9] text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-300 to-slate-600/80 select-none">
             ABOUT ME
           </h2>
