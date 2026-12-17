@@ -1,135 +1,96 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { TESTIMONIALS } from '../data/portfolioData';
-import { Sparkles, ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 import { optimizeCloudinaryImage } from '../utils/media';
 
 export const TestimonialsSection: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev === TESTIMONIALS.length - 1 ? 0 : prev + 1));
-  };
-
-  const current = TESTIMONIALS[currentIndex];
+  const marqueeItems = [...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
-    <section className="py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10 section-defer">
+    <section className="py-20 sm:py-24 bg-[#07090b] relative overflow-hidden text-white border-b border-white/10 section-defer">
       {/* Background Glow */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 82% 55%, rgba(3,74,70,0.18), transparent 55%)',
-        }}
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_82%_55%,rgba(3,74,70,0.18),transparent_55%)]"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101416] border border-white/10 text-xs font-extrabold tracking-widest text-[#0eb0a4] uppercase font-montserrat">
-              <Sparkles className="w-3.5 h-3.5" />
-              CLIENT FEEDBACK
-            </div>
-            <h2 className="font-montserrat text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
-              Trusted By Businesses That Want To Grow.
-            </h2>
-          </div>
-
-          {/* Previous / Next Arrow Controls */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handlePrev}
-              className="p-3.5 rounded-xl bg-[#0e1214] border border-white/15 text-white hover:bg-[#034A46] hover:border-[#0eb0a4] transition-all cursor-pointer"
-              aria-label="Previous Testimonial"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={handleNext}
-              className="p-3.5 rounded-xl bg-[#0e1214] border border-white/15 text-white hover:bg-[#034A46] hover:border-[#0eb0a4] transition-all cursor-pointer"
-              aria-label="Next Testimonial"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-12 sm:mb-14">
+        <div className="max-w-2xl space-y-3">
+          <p className="text-[14px] font-montserrat font-extrabold tracking-widest text-[#0eb0a4] uppercase">
+            CLIENT FEEDBACK
+          </p>
+          <h2 className="font-montserrat text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-white leading-snug sm:leading-tight text-balance">
+            Trusted By Businesses That Want To Grow.
+          </h2>
         </div>
+      </div>
 
-        {/* Carousel Showcase Card */}
-        <div className="relative rounded-3xl bg-[#0e1214] border border-white/15 p-8 sm:p-12 shadow-2xl overflow-hidden">
-          
-          <div className="absolute top-6 right-8 opacity-10 text-[#0eb0a4]">
-            <Quote className="w-32 h-32" />
-          </div>
+      {/* Continuous Auto-Moving Testimonial Track (No Manual Toggle Needed) */}
+      <div className="relative z-10 overflow-hidden">
+        {/* Soft edge fades */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 z-20 bg-gradient-to-r from-[#07090b] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 z-20 bg-gradient-to-l from-[#07090b] to-transparent"
+        />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            
-            {/* Left Avatar & Client Details */}
-            <div className="lg:col-span-4 flex flex-col items-start space-y-4">
-              <div className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#0eb0a4]/50 shadow-xl">
-                <img
-                  src={optimizeCloudinaryImage(current.avatar, 240)}
-                  alt={current.clientName}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+        <div className="animate-marquee-slow py-2">
+          {marqueeItems.map((item, idx) => {
+            const isDuplicate = idx >= TESTIMONIALS.length;
+            return (
+              <article
+                key={`${item.id}-${idx}`}
+                aria-hidden={isDuplicate}
+                className="w-[310px] sm:w-[430px] lg:w-[480px] shrink-0 mx-3 rounded-3xl bg-[#0e1214] border border-white/15 p-6 sm:p-8 shadow-2xl flex flex-col justify-between gap-6 hover:border-[#0eb0a4]/50 transition-colors"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-1" aria-label={`${item.rating} out of 5 stars`}>
+                      {[...Array(item.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <Quote className="w-6 h-6 text-[#0eb0a4]/35 shrink-0" aria-hidden="true" />
+                  </div>
 
-              <div>
-                <h3 className="font-montserrat text-xl font-bold text-white">
-                  {current.clientName}
-                </h3>
-                <p className="text-[14px] font-montserrat font-semibold text-slate-400">
-                  {current.clientRole} • <span className="text-[#0eb0a4]">{current.company}</span>
-                </p>
-              </div>
+                  <p className="text-[14px] sm:text-[16px] font-montserrat leading-relaxed text-slate-100">
+                    “{item.quote}”
+                  </p>
+                </div>
 
-              {/* 5-Star Rating */}
-              <div className="flex items-center space-x-1">
-                {[...Array(current.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#0eb0a4]/40 shrink-0 bg-[#080b0d]">
+                      <img
+                        src={optimizeCloudinaryImage(item.avatar, 240)}
+                        alt={isDuplicate ? '' : item.clientName}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-montserrat text-[15px] sm:text-[16px] font-bold text-white truncate">
+                        {item.clientName}
+                      </h3>
+                      <p className="text-[14px] font-montserrat text-slate-400 truncate">
+                        {item.clientRole} · <span className="text-[#0eb0a4]">{item.company}</span>
+                      </p>
+                    </div>
+                  </div>
 
-              {/* Metric Badge */}
-              <div className="px-3.5 py-1.5 rounded-lg bg-[#034A46]/30 border border-[#0eb0a4]/30 text-xs font-mono font-extrabold text-[#0eb0a4]">
-                RESULT: {current.metricHighlight}
-              </div>
-            </div>
-
-            {/* Right Client Feedback Quote */}
-            <div className="lg:col-span-8 space-y-6">
-              <p className="text-base sm:text-xl font-montserrat leading-relaxed text-slate-100 italic">
-                “{current.quote}”
-              </p>
-
-              {/* Indicator Dots */}
-              <div className="flex items-center space-x-2 pt-4">
-                {TESTIMONIALS.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setCurrentIndex(idx)}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      idx === currentIndex ? 'w-8 bg-[#0eb0a4]' : 'w-2 bg-slate-700 hover:bg-slate-500'
-                    }`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
-              </div>
-            </div>
-
-          </div>
-
+                  <span className="text-[14px] font-montserrat font-bold text-[#0eb0a4] tabular-nums shrink-0 whitespace-nowrap">
+                    {item.metricHighlight}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );
